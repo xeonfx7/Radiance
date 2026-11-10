@@ -57,6 +57,40 @@
     margin: 0;
   }
 
+  /* Desktop media geometry mirrors the reference's 53/47 split: a wider,
+     taller image column and a correspondingly narrower details column. Keep
+     this scoped to the alternate CC-shirt template so Horizon's core grid and
+     other product templates stay upstream-compatible. */
+  @media screen and (min-width: 750px) {
+    product-component.product-information__grid.product-information__grid--half.product-information--media-left:has(
+        .rad_ccshirt_title_style
+      ) {
+      grid-template-columns:
+        var(--full-page-grid-margin)
+        minmax(0, 8fr)
+        minmax(0, 7fr)
+        var(--full-page-grid-margin);
+      margin-block-start: 5px;
+    }
+
+    product-component:has(.rad_ccshirt_title_style) .product-information__media {
+      /* Align the visible image with the details column despite its breadcrumb. */
+      padding-block-start: 28px;
+    }
+
+    product-component:has(.rad_ccshirt_title_style) .product-information__media media-gallery {
+      /* 616 x 680 at a 1280px viewport, matching the reference's frame. */
+      --gallery-aspect-ratio: 0.906;
+    }
+
+    product-component:has(.rad_ccshirt_title_style)
+      .product-information__media
+      .product-media-container
+      img {
+      object-fit: cover;
+    }
+  }
+
   /* The reference's related-products heading uses Barlow Condensed 800.
      Load that face only for this CC-shirt alternate-template heading; the
      rest of the storefront retains the configured theme fonts. */
