@@ -65,11 +65,12 @@
     product-component.product-information__grid.product-information__grid--half.product-information--media-left:has(
         .rad_ccshirt_title_style
       ) {
+      --rad-ccshirt-grid-edge: max(40px, 3vw);
       grid-template-columns:
-        var(--full-page-grid-margin)
+        var(--rad-ccshirt-grid-edge)
         minmax(0, 8fr)
         minmax(0, 7fr)
-        var(--full-page-grid-margin);
+        var(--rad-ccshirt-grid-edge);
       margin-block-start: 5px;
     }
 
