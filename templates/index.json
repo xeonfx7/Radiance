@@ -107,9 +107,22 @@
             "padding-inline-end": 0
           },
           "blocks": {}
+        },
+        "spacer_HeroMedia": {
+          "type": "spacer",
+          "name": "t:names.spacer",
+          "settings": {
+            "size": "pixel",
+            "pixel_size": 60,
+            "custom_mobile_size": true,
+            "size_mobile": "pixel",
+            "pixel_size_mobile": 196
+          },
+          "blocks": {}
         }
       },
       "block_order": [
+        "spacer_HeroMedia",
         "text_YLPk4p",
         "text_Brighter",
         "text_HeroDescription",
@@ -130,7 +143,7 @@
         "vertical_alignment_flex_direction_column": "flex-end",
         "gap": 8,
         "section_width": "page-width",
-        "section_height": "large",
+        "section_height": "auto",
         "section_height_custom": 67,
         "toggle_overlay": false,
         "overlay_color": "#12121266",
@@ -138,8 +151,8 @@
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
-        "padding-block-start": 24,
-        "padding-block-end": 34,
+        "padding-block-start": 48,
+        "padding-block-end": 58,
         "image_1": "shopify://shop_images/smashings-sideline-hero.jpg",
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
