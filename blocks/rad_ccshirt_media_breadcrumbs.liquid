@@ -1,0 +1,61 @@
+{%- doc -%}
+  Renders the desktop-only visual breadcrumb above the Comfort Colors media
+  column. The original details breadcrumb remains in its normal position to
+  preserve the product-details stack spacing.
+{%- enddoc -%}
+
+<div class="rad_ccshirt_media_breadcrumbs" {{ block.shopify_attributes }}>
+  {% render
+    'rad_breadcrumbs',
+    product: closest.product,
+    show_collection: block.settings.show_collection,
+    embedded: true,
+    structured_data: false
+  %}
+</div>
+
+{% stylesheet %}
+  .rad_ccshirt_media_breadcrumbs {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-information:has(.rad_ccshirt_media_breadcrumbs) .rad_ccshirt_media_breadcrumbs {
+      display: block;
+      position: absolute;
+      inset-block-start: calc(var(--padding-block-start) + 5px);
+      /* This block is a child of Horizon's centered grid column, whose left
+         edge already matches the CC-shirt media frame. */
+      inset-inline-start: 0;
+      z-index: 2;
+    }
+
+    /* Retain the original block's layout space beside the title, but show the
+       breadcrumb only once: above the media column. */
+    .product-information:has(.rad_ccshirt_media_breadcrumbs)
+      .product-details
+      .rad_breadcrumbs--embedded {
+      visibility: hidden;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RAD CC media breadcrumbs",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection",
+      "label": "Show collection",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "RAD CC media breadcrumbs"
+    }
+  ]
+}
+{% endschema %}
