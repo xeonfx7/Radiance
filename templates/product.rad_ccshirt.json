@@ -30,13 +30,6 @@
           },
           "blocks": {}
         },
-        "rad_ccshirt_media_breadcrumbs": {
-          "type": "rad_ccshirt_media_breadcrumbs",
-          "settings": {
-            "show_collection": true
-          },
-          "blocks": {}
-        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
@@ -52,7 +45,7 @@
             "thumbnail_width": 72,
             "thumbnail_radius": 0,
             "aspect_ratio": "adapt",
-            "constrain_to_viewport": false,
+            "constrain_to_viewport": true,
             "media_fit": "contain",
             "media_radius": 0,
             "extend_media": false,
@@ -391,7 +384,7 @@
           ]
         }
       },
-      "block_order": ["rad_ccshirt_media_breadcrumbs", "disclosures"],
+      "block_order": ["disclosures"],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",

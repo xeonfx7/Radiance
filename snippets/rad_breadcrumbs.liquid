@@ -4,7 +4,6 @@
   @param {product} product - Product object used for the final breadcrumb item.
   @param {boolean} [show_collection] - Whether to show a collection breadcrumb when available.
   @param {boolean} [embedded] - Whether breadcrumbs are rendered inside product details.
-  @param {boolean} [structured_data] - Whether to output BreadcrumbList JSON-LD. Defaults to true.
 {% enddoc %}
 
 {%- liquid
@@ -60,9 +59,8 @@
   </ol>
 </nav>
 
-{% if structured_data != false %}
-  <script type="application/ld+json">
-    {
+<script type="application/ld+json">
+  {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -91,9 +89,8 @@
         "item": {{ product_url | json }}
       }{% endif %}
     ]
-    }
-  </script>
-{% endif %}
+  }
+</script>
 
 {% stylesheet %}
   .rad_breadcrumbs {
