@@ -39,8 +39,8 @@
         "background_color": "{{ settings.color_palette.foreground }}",
         "divider_width": 0,
         "divider_color": "{{ settings.color_palette.color3 }}",
-        "padding-block-start": 7,
-        "padding-block-end": 7
+        "padding-block-start": 8,
+        "padding-block-end": 9
       }
     },
     "rad_header_mobile_menu_icon": {
@@ -132,7 +132,10 @@
         "enable_transparent_header_collection": false,
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
-      }
+      },
+      "custom_css": [
+        "@media (max-width: 749px) { .header__drawer { --header-drawer-min-height: 54px; } }"
+      ]
     },
     "rad_cart_alert": {
       "type": "rad_cart_alert",

@@ -9,8 +9,8 @@
  */
 {
   "current": {
-    "logo_height": 72,
-    "logo_height_mobile": 57,
+    "logo_height": 60,
+    "logo_height_mobile": 48,
     "type_body_font": "dm_sans_n4",
     "type_subheading_font": "dm_sans_n6",
     "type_heading_font": "dm_sans_n7",
@@ -89,7 +89,7 @@
       "color2": "#FEFAF8",
       "color3": "#dfdfdf"
     },
-    "logo": "shopify://shop_images/smashings-logo-higher.png",
+    "logo": "shopify://shop_images/smashings-logo-smaller-heart.png",
     "favicon": "shopify://shop_images/smashings-open-heart-favicon-fuller.png"
   },
   "presets": {
