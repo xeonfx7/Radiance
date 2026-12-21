@@ -403,151 +403,8 @@
         "padding-block-end": 0
       }
     },
-    "product_recommendations_qggXJq": {
-      "type": "product-recommendations",
-      "blocks": {
-        "text_cbcgyb": {
-          "type": "text",
-          "name": "t:names.header",
-          "settings": {
-            "text": "<h2>You May Also Like </h2>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 8,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 8,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_DNizbJ": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_M7MJkb": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_gLWgA6": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_DNizbJ",
-            "product_title_M7MJkb",
-            "price_gLWgA6"
-          ]
-        }
-      },
-      "block_order": [
-        "text_cbcgyb"
-      ],
-      "name": "t:names.product_recommendations",
-      "settings": {
-        "product": "{{ closest.product }}",
-        "recommendation_type": "related",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 28,
-        "background_color": "",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
-    },
     "why_smashings": {
       "type": "section",
-      "name": "Why Smashings?",
       "blocks": {
         "why_heading": {
           "type": "text",
@@ -567,15 +424,15 @@
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": true,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-start",
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "flex-start",
             "gap": 20,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
-            "height": "fit",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment": "space-between"
+            "height": "fit"
           },
           "blocks": {
             "card_heather": {
@@ -633,8 +490,8 @@
                         "max_width": "none",
                         "alignment": "left",
                         "type_preset": "custom",
-                        "font_size": "0.875rem",
                         "font": "var(--font-body--family)",
+                        "font_size": "0.875rem",
                         "line_height": "tight",
                         "text_color": "#10352E",
                         "background": true,
@@ -759,8 +616,8 @@
                         "max_width": "none",
                         "alignment": "left",
                         "type_preset": "custom",
-                        "font_size": "0.875rem",
                         "font": "var(--font-body--family)",
+                        "font_size": "0.875rem",
                         "line_height": "tight",
                         "text_color": "#10352E",
                         "background": true,
@@ -885,8 +742,8 @@
                         "max_width": "none",
                         "alignment": "left",
                         "type_preset": "custom",
-                        "font_size": "0.875rem",
                         "font": "var(--font-body--family)",
+                        "font_size": "0.875rem",
                         "line_height": "tight",
                         "text_color": "#10352E",
                         "background": true,
@@ -968,6 +825,13 @@
         "why_heading",
         "why_cards"
       ],
+      "custom_css": [
+        ".layout-panel-flex--row > .group-block { align-self: stretch; min-width: 0; }",
+        ".image-block__image { display: block; width: 100%; }",
+        ".image-block + .text-block { position: absolute; bottom: 12px; left: 12px; }",
+        "@media (max-width: 749px) { .layout-panel-flex--row > .group-block { flex-basis: auto; } }"
+      ],
+      "name": "Why Smashings?",
       "settings": {
         "content_direction": "column",
         "horizontal_alignment_flex_direction_column": "flex-start",
@@ -977,18 +841,107 @@
         "background_color": "#F3E5DF",
         "padding-block-start": 54,
         "padding-block-end": 54
+      }
+    },
+    "featured_collection_grid": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "width": "fill"
+          },
+          "blocks": {
+            "heading": {
+              "type": "_product-list-text",
+              "settings": {
+                "text": "<h3>SMASHINGS</h3>",
+                "width": "fit-content"
+              }
+            },
+            "view_all": {
+              "type": "_product-list-button",
+              "settings": {
+                "always_show": true,
+                "label": "View all",
+                "style_class": "button-unstyled"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "view_all"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4
+          },
+          "blocks": {
+            "gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "square",
+                "border_radius": 12
+              }
+            },
+            "title": {
+              "type": "product-title",
+              "settings": {
+                "width": "100%",
+                "padding-block-start": 4
+              }
+            },
+            "price": {
+              "type": "rad_featured_card_price",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "gallery",
+            "title",
+            "price"
+          ]
+        },
+        "rad_style": {
+          "type": "rad_featured_collection_style",
+          "settings": {
+            "hide_sale_badge": true
+          }
+        }
       },
-      "custom_css": [
-        ".layout-panel-flex--row > .group-block { align-self: stretch; min-width: 0; }",
-        ".image-block__image { display: block; width: 100%; }",
-        ".image-block + .text-block { position: absolute; bottom: 12px; left: 12px; }",
-        "@media (max-width: 749px) { .layout-panel-flex--row > .group-block { flex-basis: auto; } }"
-      ]
+      "block_order": [
+        "rad_style"
+      ],
+      "name": "SMASHINGS",
+      "settings": {
+        "collection": "bestsellers",
+        "exclude_current_product": true,
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 16,
+        "rows_gap": 24,
+        "section_width": "page-width",
+        "gap": 18,
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq",
+    "featured_collection_grid",
     "why_smashings"
   ]
 }
