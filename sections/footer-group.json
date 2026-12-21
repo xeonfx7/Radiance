@@ -11,53 +11,18 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
-    "footer": {
-      "type": "footer",
+    "newsletter": {
+      "type": "section",
       "blocks": {
-        "group_wErUQf": {
+        "newsletter_copy": {
           "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
           "blocks": {
-            "text_pF6rVi": {
+            "newsletter_heading": {
               "type": "text",
-              "name": "t:names.heading",
               "settings": {
-                "text": "<h2>Join our email list</h2>",
+                "text": "<h2>Join the Smashings community</h2>",
                 "width": "100%",
-                "max_width": "normal",
+                "max_width": "none",
                 "alignment": "left",
                 "type_preset": "h3",
                 "font": "var(--font-body--family)",
@@ -73,16 +38,14 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
             },
-            "text_HafH7P": {
+            "newsletter_description": {
               "type": "text",
-              "name": "t:names.text",
               "settings": {
-                "text": "<p>Get exclusive deals and early access to new products.</p>",
+                "text": "<p>Get early access to new designs, store updates, and offers.</p>",
                 "width": "100%",
-                "max_width": "normal",
+                "max_width": "none",
                 "alignment": "left",
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
@@ -98,141 +61,261 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "email-signup_HafH7P": {
-              "type": "email-signup",
-              "name": "t:names.email_signup",
+              }
+            }
+          },
+          "block_order": [
+            "newsletter_heading",
+            "newsletter_description"
+          ],
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "width": "custom",
+            "width_mobile": "fill",
+            "height": "fit",
+            "gap": 8,
+            "custom_width": 48
+          }
+        },
+        "email_signup": {
+          "type": "email-signup",
+          "settings": {
+            "width": "custom",
+            "custom_width": 42,
+            "heading": "",
+            "heading_preset": "h3",
+            "border_style": "all",
+            "input_style": "custom",
+            "border_width": 1,
+            "border_radius": 4,
+            "input_background_color": "#FEFAF8",
+            "input_border_color": "#FEFAF8",
+            "input_type_preset": "paragraph",
+            "style_class": "button-custom",
+            "custom_button_background": "#A74735",
+            "custom_button_text": "#FFFFFF",
+            "custom_button_border": "#A74735",
+            "display_type": "text",
+            "label": "Sign up",
+            "integrated_button": false,
+            "button_type_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "input_text_color": "#142432"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter_copy",
+        "email_signup"
+      ],
+      "custom_css": [
+        ".email-signup__input,.email-signup__button--text{min-height:52px;padding:12px 20px}.email-signup__button--text{min-width:132px}@media(max-width:749px){.section-content-wrapper:has(>.email-signup-block){display:grid;grid-template-columns:minmax(0,1fr);padding-block:38px}.section-content-wrapper>.email-signup-block{width:100%}}"
+      ],
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "gap": 28,
+        "section_width": "page-width",
+        "background_color": "#10352E",
+        "padding-block-start": 68,
+        "padding-block-end": 68
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer_brand": {
+          "type": "group",
+          "blocks": {
+            "footer_logo": {
+              "type": "logo",
               "settings": {
-                "width": "fill",
-                "custom_width": 100,
-                "heading": "",
-                "heading_preset": "h3",
-                "border_style": "all",
-                "input_style": "custom",
-                "border_width": 1,
-                "border_radius": 100,
-                "input_background_color": "{{ settings.color_palette.color1 }}",
-                "input_border_color": "",
-                "input_type_preset": "paragraph",
-                "style_class": "button-secondary",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "display_type": "text",
-                "label": "Sign up",
-                "integrated_button": false,
-                "button_type_preset": "paragraph",
+                "unit": "pixel",
+                "pixel_height": 48,
+                "custom_mobile_size": true,
+                "unit_mobile": "pixel",
+                "pixel_height_mobile": 40
+              }
+            },
+            "footer_tagline": {
+              "type": "text",
+              "settings": {
+                "text": "<p><strong>Real moms. Bigger tomorrows.</strong></p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
+            },
+            "footer_contact": {
+              "type": "text",
+              "settings": {
+                "text": "<p><a href=\"mailto:support@smashings.co\">support@smashings.co</a></p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
             }
           },
           "block_order": [
-            "text_pF6rVi",
-            "text_HafH7P",
-            "email-signup_HafH7P"
-          ]
-        },
-        "menu_footer": {
-          "type": "menu",
+            "footer_logo",
+            "footer_tagline",
+            "footer_contact"
+          ],
           "settings": {
-            "menu": "footer",
-            "heading": "",
-            "menu_spacing": 12,
-            "show_as_accordion": false,
-            "accordion_icon": "plus",
-            "accordion_dividers": false,
-            "heading_preset": "paragraph",
-            "link_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "gap": 8
           }
         },
-        "menu_main": {
+        "footer_shop": {
           "type": "menu",
           "settings": {
-            "menu": "main-menu",
-            "heading": "",
-            "menu_spacing": 12,
-            "show_as_accordion": false,
-            "accordion_icon": "plus",
-            "accordion_dividers": false,
-            "heading_preset": "paragraph",
+            "menu": "smashings-footer-shop",
+            "heading": "Shop",
+            "heading_preset": "h5",
             "link_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "menu_spacing": 12,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
+          }
+        },
+        "footer_help": {
+          "type": "menu",
+          "settings": {
+            "menu": "smashings-footer-help",
+            "heading": "Help",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "menu_spacing": 12,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
+          }
+        },
+        "footer_about": {
+          "type": "menu",
+          "settings": {
+            "menu": "smashings-footer-about",
+            "heading": "About Smashings",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "menu_spacing": 12,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
           }
         }
       },
       "block_order": [
-        "group_wErUQf",
-        "menu_footer",
-        "menu_main"
+        "footer_brand",
+        "footer_shop",
+        "footer_help",
+        "footer_about"
       ],
-      "name": "t:names.footer",
+      "custom_css": [
+        ".section-background{border-block-start:1px solid #fefaf836}@media(min-width:990px){.footer-content{grid-template-columns:1.45fr 1fr 1fr 1fr}}@media(max-width:749px){.footer-content{gap:16px;padding-block:32px}.footer-content .menu summary{min-height:44px}}"
+      ],
       "settings": {
         "section_width": "page-width",
-        "gap": 40,
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "padding-block-start": 36,
-        "padding-block-end": 36
+        "gap": 34,
+        "background_color": "#10352E",
+        "padding-block-start": 60,
+        "padding-block-end": 46
       }
     },
-    "utilities": {
-      "type": "footer-utilities",
+    "footer_legal": {
+      "type": "section",
       "blocks": {
-        "copyright": {
+        "footer_payments": {
+          "type": "payment-icons",
+          "settings": {
+            "horizontal_alignment": "flex-start",
+            "gap": 6
+          }
+        },
+        "footer_copyright": {
           "type": "footer-copyright",
           "settings": {
-            "show_powered_by": true,
-            "font_size": "0.75rem",
-            "case": "none"
+            "show_powered_by": false,
+            "font_size": "0.875rem"
           }
         },
-        "policy_list": {
-          "type": "footer-policy-list",
+        "footer_policies": {
+          "type": "menu",
           "settings": {
-            "font_size": "0.75rem",
-            "case": "none"
-          }
-        },
-        "social_icons": {
-          "type": "social-links",
-          "settings": {
-            "facebook_url": "https://www.facebook.com",
-            "instagram_url": "https://www.instagram.com",
-            "youtube_url": "https://www.youtube.com",
-            "tiktok_url": "https://www.tiktok.com",
-            "twitter_url": "https://www.twitter.com"
+            "menu": "smashings-footer-policies",
+            "heading": "Policies",
+            "heading_preset": "h6",
+            "link_preset": "paragraph",
+            "menu_spacing": 0,
+            "show_as_accordion": false
           }
         }
       },
       "block_order": [
-        "copyright",
-        "policy_list",
-        "social_icons"
+        "footer_payments",
+        "footer_copyright",
+        "footer_policies"
+      ],
+      "custom_css": [
+        ".section-background{border-block-start:1px solid #fefaf836}.section-content-wrapper:has(>.footer-utilities__group-copyright){flex-wrap:wrap}.payment-icons,.section-content-wrapper>.menu{width:auto}.payment-icons svg{width:27px;height:auto}.section-content-wrapper>.menu summary{display:none}.section-content-wrapper>.menu ul{display:flex;flex-wrap:wrap;gap:8px 16px}@media(min-width:750px){.footer-utilities__group-copyright{margin-inline-start:auto}}"
       ],
       "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "gap": 14,
         "section_width": "page-width",
-        "gap": 24,
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "divider_thickness": 1,
-        "padding-block-start": 12,
+        "background_color": "#10352E",
+        "padding-block-start": 16,
         "padding-block-end": 16
       }
     }
   },
   "order": [
+    "newsletter",
     "footer",
-    "utilities"
+    "footer_legal"
   ]
 }
