@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "rad_contact", "settings": { "button_label": "Send" } }
+  },
+  "order": ["main"]
+}

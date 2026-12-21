@@ -183,6 +183,10 @@ They are connected by two small render calls in `snippets/cart-drawer.liquid`; o
 
 Adjust its enable switch and badge colors in the theme editor under **Header → RAD cart alert**. Keep the `rad_cart_alert` entry in `sections/header-group.json` when resolving header group setting changes.
 
+## Contact page
+
+`templates/page.rad_contact.json` uses `sections/rad_contact.liquid` for the reference-inspired contact layout while leaving the default contact template intact. The section renders the assigned page's title and content and submits through Shopify's contact form. Preview with `http://127.0.0.1:9292/pages/contact-us?view=rad_contact`; assign the template after review.
+
 ## Reusable collection grid
 
 `templates/collection.rad_collection_grid.json` provides an alternate collection layout with square rounded product images, RAD “From” prices, horizontal filters and 24-item pagination. `sections/rad_collection_grid_style.liquid` scopes the heading, card and Sale-badge styling to this template. The standard `collection.json` remains separate. Preview a collection with `http://127.0.0.1:9292/collections/YOUR-COLLECTION-HANDLE?view=rad_collection_grid`, then assign the template to chosen collections in Shopify Admin after review. Sorting and the collection description remain controlled by the collection's Shopify settings.
