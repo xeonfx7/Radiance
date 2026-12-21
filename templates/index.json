@@ -533,7 +533,7 @@
           "type": "text",
           "name": "Section heading",
           "settings": {
-            "text": "<h2>Why Smashings?</h2>",
+            "text": "<h2>WHY SMASHINGS?</h2>",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
