@@ -1,5 +1,12 @@
 {% liquid
   assign max_items = section.settings.max_products
+  assign fetch_items = max_items
+  assign excluded_product_id = blank
+  if section.settings.exclude_current_product and request.page_type == 'product' and product != blank
+    assign excluded_product_id = product.id
+    assign fetch_items = max_items | plus: 1
+  endif
+  assign rendered_items = 0
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
@@ -28,9 +35,12 @@
   </div>
 
   {% capture list_items %}
-    {% if section.settings.collection != blank and shop.products_count != 0 %}
-      {% paginate section.settings.collection.products by max_items %}
-        {% for product in section.settings.collection.products limit: max_items %}
+    {% if section.settings.collection != blank %}
+      {% paginate section.settings.collection.products by fetch_items %}
+        {% for product in section.settings.collection.products limit: fetch_items %}
+          {% if product.id == excluded_product_id %}{% continue %}{% endif %}
+          {% if rendered_items >= max_items %}{% break %}{% endif %}
+          {% if rendered_items > 0 %}<!--@list/split-->{% endif %}
         <div
           class="resource-list__item"
         >
@@ -42,9 +52,7 @@
             %}
           </div>
 
-          {% unless forloop.last %}
-            <!--@list/split-->
-          {% endunless %}
+          {% assign rendered_items = rendered_items | plus: 1 %}
         {% endfor %}
       {% endpaginate %}
     {% else %}
@@ -71,7 +79,7 @@
     list_items: list_items,
     list_items_array: list_items_array,
     settings: section.settings,
-    slide_count: max_items,
+    slide_count: list_items_array.size,
     content_type: 'products',
     test_id: 'resource-list-grid'
   %}
@@ -107,6 +115,12 @@
       "type": "collection",
       "id": "collection",
       "label": "t:settings.collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "exclude_current_product",
+      "label": "Exclude current product",
+      "default": false
     },
     {
       "type": "select",
@@ -347,6 +361,61 @@
     }
   ],
   "presets": [
+    {
+      "name": "Featured Collection Grid",
+      "category": "t:categories.products",
+      "settings": {
+        "max_products": 8,
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 16,
+        "rows_gap": 24,
+        "section_width": "page-width",
+        "gap": 18,
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "width": "fill"
+          },
+          "blocks": {
+            "heading": {
+              "type": "_product-list-text",
+              "settings": { "text": "<h3>Featured collection</h3>", "width": "fit-content" }
+            },
+            "view_all": {
+              "type": "_product-list-button",
+              "settings": { "label": "View all", "style_class": "button-unstyled", "always_show": true }
+            }
+          },
+          "block_order": ["heading", "view_all"]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": { "product_card_gap": 4 },
+          "blocks": {
+            "gallery": { "type": "_product-card-gallery", "settings": { "image_ratio": "square", "border_radius": 12 } },
+            "title": { "type": "product-title", "settings": { "width": "100%", "padding-block-start": 4 } },
+            "price": { "type": "rad_featured_card_price" }
+          },
+          "block_order": ["gallery", "title", "price"]
+        },
+        "rad_style": { "type": "rad_featured_collection_style", "settings": { "hide_sale_badge": true } }
+      },
+      "block_order": ["rad_style"]
+    },
     {
       "name": "t:names.products_grid",
       "category": "t:categories.products",

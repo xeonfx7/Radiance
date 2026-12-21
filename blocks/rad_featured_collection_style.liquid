@@ -1,5 +1,5 @@
 {%- doc -%}Styles the featured collection containing this block.{%- enddoc -%}
-<span class="rad_featured_collection_style" hidden {{ block.shopify_attributes }}></span>
+<span class="rad_featured_collection_style" data-hide-sale="{{ block.settings.hide_sale_badge }}" hidden {{ block.shopify_attributes }}></span>
 {% style %}
   @font-face {
     font-family: 'RAD Barlow Condensed';
@@ -10,6 +10,9 @@
   }
 {% endstyle %}
 {% stylesheet %}
+  .section-resource-list:has(.rad_featured_collection_style[data-hide-sale='true']) .product-badges__badge.color-custom-badge-sale {
+    display: none;
+  }
   .section-resource-list:has(.rad_featured_collection_style) .section-resource-list__header h3 {
     font-family: 'RAD Barlow Condensed', sans-serif;
     font-size: clamp(2rem, 3.5vw, 3rem);
@@ -45,7 +48,9 @@
 {
   "name": "RAD featured list style",
   "tag": null,
-  "settings": [],
+  "settings": [
+    { "type": "checkbox", "id": "hide_sale_badge", "label": "Hide Sale badge", "default": false }
+  ],
   "presets": [{ "name": "RAD featured list style" }]
 }
 {% endschema %}

@@ -1,7 +1,7 @@
 {% assign button_collection = closest.collection %}
-{% assign button_url = button_collection.url %}
+{% assign button_url = block.settings.url_override | default: button_collection.url %}
 
-{% if button_collection.products_count > section.settings.max_products %}
+{% if button_url != blank and block.settings.always_show or button_url != blank and button_collection.products_count > section.settings.max_products %}
   {% render 'button', link: button_url %}
 {% endif %}
 
@@ -10,6 +10,17 @@
   "name": "t:names.product_list_button",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "always_show",
+      "label": "Always show View all",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "url_override",
+      "label": "View all link override"
+    },
     {
       "type": "paragraph",
       "content": "t:content.visible_if_collection_has_more_products"

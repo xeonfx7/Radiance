@@ -185,6 +185,8 @@ Adjust its enable switch and badge colors in the theme editor under **Header →
 
 ## Homepage featured collection
 
+The Product list section also provides a reusable **Featured Collection Grid** preset. Choose the collection and product count in the section, edit its header text and View all block, and optionally enable **Exclude current product** on product pages. The button defaults to the selected collection URL and supports an override. The preset's RAD style block hides Sale badges while retaining Sold out badges; existing style blocks default to showing them. The preset uses the RAD featured card price block, which renders `rad_featured_card_price`. The shared `_product-card` block allows theme blocks to make this reusable price block available; retain that small integration point during Horizon updates.
+
 The homepage featured collection includes `blocks/rad_featured_collection_style.liquid` to scope its heading and product-card typography. Its grid spacing, square image ratio, and rounded corners are configured in `templates/index.json`; other product lists retain their own settings.
 
 Its product-card custom Liquid block renders `snippets/rad_featured_card_price.liquid`, displaying the lowest variant price with a localized “From” label and no compare-at price. Theme Check may report this snippet as orphaned because the render call is stored in the template's custom Liquid setting.
