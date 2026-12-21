@@ -1,0 +1,29 @@
+{% doc %}
+  Renders the lowest product price for the homepage featured collection.
+  @param {product} product - Product displayed in the card.
+{% enddoc %}
+
+{% liquid
+  assign amount = product.price_min | default: 1999
+  if settings.currency_code_enabled_product_cards
+    assign formatted_amount = amount | money_with_currency
+  else
+    assign formatted_amount = amount | money
+  endif
+  assign price_parts = 'content.price_from' | t: price: 'RAD_PRICE_MARKER' | split: 'RAD_PRICE_MARKER'
+%}
+
+<div class="rad_featured_card_price">{{ price_parts.first }}<strong>{{ formatted_amount }}</strong>{% if price_parts.size > 1 %}{{ price_parts.last }}{% endif %}</div>
+
+{% stylesheet %}
+  .rad_featured_card_price {
+    color: #173b2d;
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .rad_featured_card_price strong {
+    font-weight: 700;
+  }
+{% endstylesheet %}

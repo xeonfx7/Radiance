@@ -183,6 +183,12 @@ They are connected by two small render calls in `snippets/cart-drawer.liquid`; o
 
 Adjust its enable switch and badge colors in the theme editor under **Header → RAD cart alert**. Keep the `rad_cart_alert` entry in `sections/header-group.json` when resolving header group setting changes.
 
+## Homepage featured collection
+
+The homepage featured collection includes `blocks/rad_featured_collection_style.liquid` to scope its heading and product-card typography. Its grid spacing, square image ratio, and rounded corners are configured in `templates/index.json`; other product lists retain their own settings.
+
+Its product-card custom Liquid block renders `snippets/rad_featured_card_price.liquid`, displaying the lowest variant price with a localized “From” label and no compare-at price. Theme Check may report this snippet as orphaned because the render call is stored in the template's custom Liquid setting.
+
 ## CC-shirt add-to-cart icon
 
 `blocks/rad_ccshirt_add_to_cart_icon.liquid` hides the cart icon only when it is included in `templates/product.rad_ccshirt.json`. It keeps the shared Horizon add-to-cart block unchanged, so upstream updates do not conflict with this CC-shirt-specific choice.

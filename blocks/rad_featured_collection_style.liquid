@@ -1,0 +1,51 @@
+{%- doc -%}Styles the featured collection containing this block.{%- enddoc -%}
+<span class="rad_featured_collection_style" hidden {{ block.shopify_attributes }}></span>
+{% style %}
+  @font-face {
+    font-family: 'RAD Barlow Condensed';
+    src: url('{{ 'rad-barlow-condensed-800.ttf' | asset_url }}') format('truetype');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+  }
+{% endstyle %}
+{% stylesheet %}
+  .section-resource-list:has(.rad_featured_collection_style) .section-resource-list__header h3 {
+    font-family: 'RAD Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: #173b2d;
+  }
+
+  .section-resource-list:has(.rad_featured_collection_style) product-card [ref='productTitleLink'] p {
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #173b2d;
+  }
+
+  .section-resource-list:has(.rad_featured_collection_style) product-card product-price {
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #173b2d;
+  }
+
+  .section-resource-list:has(.rad_featured_collection_style) product-card product-price .price {
+    font-size: 15px;
+    font-weight: 700;
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "RAD featured list style",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "RAD featured list style" }]
+}
+{% endschema %}
