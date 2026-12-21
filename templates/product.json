@@ -786,7 +786,7 @@
             "heading": {
               "type": "_product-list-text",
               "settings": {
-                "text": "<h3>SMASHINGS</h3>",
+                "text": "<h3>SMASHINGS FAVORITES</h3>",
                 "width": "fit-content"
               }
             },
@@ -846,7 +846,7 @@
       "block_order": [
         "rad_style"
       ],
-      "name": "SMASHINGS",
+      "name": "SMASHINGS FAVORITES",
       "settings": {
         "collection": "bestsellers",
         "exclude_current_product": true,
