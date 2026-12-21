@@ -1,0 +1,48 @@
+<span class="rad_collection_grid_marker" hidden></span>
+
+{% style %}
+  @font-face {
+    font-family: 'RAD Barlow Condensed';
+    src: url('{{ 'rad-barlow-condensed-800.ttf' | asset_url }}') format('truetype');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+  }
+{% endstyle %}
+
+{% stylesheet %}
+  body:has(.rad_collection_grid_marker) main .shopify-section:has(h1) h1 {
+    color: #173b2d;
+    font-family: 'RAD Barlow Condensed', sans-serif;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
+
+  body:has(.rad_collection_grid_marker) .product-grid-container .facets--horizontal {
+    border-block: 1px solid rgb(var(--color-foreground-rgb) / 0.15);
+  }
+
+  body:has(.rad_collection_grid_marker) .product-grid-container product-card [ref='productTitleLink'] p {
+    color: #173b2d;
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  body:has(.rad_collection_grid_marker) .product-grid-container .product-badges__badge.color-custom-badge-sale {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RAD collection grid style",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [],
+  "presets": [{ "name": "RAD collection grid style" }]
+}
+{% endschema %}

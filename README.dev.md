@@ -183,6 +183,10 @@ They are connected by two small render calls in `snippets/cart-drawer.liquid`; o
 
 Adjust its enable switch and badge colors in the theme editor under **Header → RAD cart alert**. Keep the `rad_cart_alert` entry in `sections/header-group.json` when resolving header group setting changes.
 
+## Reusable collection grid
+
+`templates/collection.rad_collection_grid.json` provides an alternate collection layout with square rounded product images, RAD “From” prices, horizontal filters and 24-item pagination. `sections/rad_collection_grid_style.liquid` scopes the heading, card and Sale-badge styling to this template. The standard `collection.json` remains separate. Preview a collection with `http://127.0.0.1:9292/collections/YOUR-COLLECTION-HANDLE?view=rad_collection_grid`, then assign the template to chosen collections in Shopify Admin after review. Sorting and the collection description remain controlled by the collection's Shopify settings.
+
 ## Homepage featured collection
 
 The Product list section also provides a reusable **Featured Collection Grid** preset. Choose the collection and product count in the section, edit its header text and View all block, and optionally enable **Exclude current product** on product pages. The button defaults to the selected collection URL and supports an override. The preset's RAD style block hides Sale badges while retaining Sold out badges; existing style blocks default to showing them. The preset uses the RAD featured card price block, which renders `rad_featured_card_price`. The shared `_product-card` block allows theme blocks to make this reusable price block available; retain that small integration point during Horizon updates.
