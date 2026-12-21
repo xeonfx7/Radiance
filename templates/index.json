@@ -161,7 +161,9 @@
     },
     "product_list_fa6P9H": {
       "type": "product-list",
-      "custom_css": [".product-badges__badge.color-custom-badge-sale { display: none; }"],
+      "custom_css": [
+        ".product-badges__badge.color-custom-badge-sale { display: none; }"
+      ],
       "blocks": {
         "rad_featured_collection_style": {
           "type": "rad_featured_collection_style",
@@ -317,7 +319,9 @@
           ]
         }
       },
-      "block_order": ["rad_featured_collection_style"],
+      "block_order": [
+        "rad_featured_collection_style"
+      ],
       "name": "t:names.featured_collection",
       "settings": {
         "collection": "bestsellers",
@@ -340,7 +344,9 @@
     },
     "new_arrivals": {
       "type": "product-list",
-      "custom_css": [".product-badges__badge.color-custom-badge-sale { display: none; }"],
+      "custom_css": [
+        ".product-badges__badge.color-custom-badge-sale { display: none; }"
+      ],
       "blocks": {
         "rad_featured_collection_style": {
           "type": "rad_featured_collection_style",
@@ -496,7 +502,9 @@
           ]
         }
       },
-      "block_order": ["rad_featured_collection_style"],
+      "block_order": [
+        "rad_featured_collection_style"
+      ],
       "name": "t:names.featured_collection",
       "settings": {
         "collection": "new-arrivals",
@@ -516,11 +524,452 @@
         "padding-block-start": 32,
         "padding-block-end": 48
       }
+    },
+    "why_smashings": {
+      "type": "section",
+      "name": "Why Smashings?",
+      "blocks": {
+        "why_heading": {
+          "type": "text",
+          "name": "Section heading",
+          "settings": {
+            "text": "<h2>Why Smashings?</h2>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "h2",
+            "text_color": "#10352E"
+          }
+        },
+        "why_cards": {
+          "type": "group",
+          "name": "Customer reviews",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 20,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "height": "fit",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment": "space-between"
+          },
+          "blocks": {
+            "card_heather": {
+              "type": "group",
+              "name": "Heather",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "gap": 0,
+                "width": "custom",
+                "custom_width": 33,
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_color": "#FEFAF8",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#E1D2C9",
+                "border_radius": 14
+              },
+              "blocks": {
+                "media_heather": {
+                  "type": "group",
+                  "name": "Photo and caption",
+                  "settings": {
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 0,
+                    "width": "custom",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "height": "fit"
+                  },
+                  "blocks": {
+                    "photo_heather": {
+                      "type": "image",
+                      "name": "Customer photo",
+                      "settings": {
+                        "image": "shopify://shop_images/smashings-review-heather.webp",
+                        "image_ratio": "square",
+                        "width": "fill",
+                        "width_mobile": "fill",
+                        "height": "fit"
+                      }
+                    },
+                    "caption_heather": {
+                      "type": "text",
+                      "name": "Reviewer",
+                      "settings": {
+                        "text": "<p><strong>Heather</strong></p>",
+                        "width": "fit-content",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "custom",
+                        "font_size": "0.875rem",
+                        "font": "var(--font-body--family)",
+                        "line_height": "tight",
+                        "text_color": "#10352E",
+                        "background": true,
+                        "background_color": "#FEFAF8",
+                        "corner_radius": 50
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "photo_heather",
+                    "caption_heather"
+                  ]
+                },
+                "copy_heather": {
+                  "type": "group",
+                  "name": "Review",
+                  "settings": {
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 8,
+                    "width": "custom",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "height": "fit",
+                    "padding-block-start": 20,
+                    "padding-block-end": 24,
+                    "padding-inline-start": 22,
+                    "padding-inline-end": 22
+                  },
+                  "blocks": {
+                    "rating_heather": {
+                      "type": "text",
+                      "name": "Five-star rating",
+                      "settings": {
+                        "text": "<p>★★★★★</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "custom",
+                        "font_size": "1rem",
+                        "line_height": "tight",
+                        "text_color": "#A74735"
+                      }
+                    },
+                    "quote_heather": {
+                      "type": "text",
+                      "name": "Customer quote",
+                      "settings": {
+                        "text": "<p>“Bought this shirt for a gift for the 3rd time and it doesn’t disappoint! It’s so soft and holds up after washing. Don’t wait to get you one!”</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "rating_heather",
+                    "quote_heather"
+                  ]
+                }
+              },
+              "block_order": [
+                "media_heather",
+                "copy_heather"
+              ]
+            },
+            "card_laura": {
+              "type": "group",
+              "name": "Laura",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "gap": 0,
+                "width": "custom",
+                "custom_width": 33,
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_color": "#FEFAF8",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#E1D2C9",
+                "border_radius": 14
+              },
+              "blocks": {
+                "media_laura": {
+                  "type": "group",
+                  "name": "Photo and caption",
+                  "settings": {
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 0,
+                    "width": "custom",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "height": "fit"
+                  },
+                  "blocks": {
+                    "photo_laura": {
+                      "type": "image",
+                      "name": "Customer photo",
+                      "settings": {
+                        "image": "shopify://shop_images/smashings-review-laura.jpg",
+                        "image_ratio": "square",
+                        "width": "fill",
+                        "width_mobile": "fill",
+                        "height": "fit"
+                      }
+                    },
+                    "caption_laura": {
+                      "type": "text",
+                      "name": "Reviewer",
+                      "settings": {
+                        "text": "<p><strong>Laura</strong></p>",
+                        "width": "fit-content",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "custom",
+                        "font_size": "0.875rem",
+                        "font": "var(--font-body--family)",
+                        "line_height": "tight",
+                        "text_color": "#10352E",
+                        "background": true,
+                        "background_color": "#FEFAF8",
+                        "corner_radius": 50
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "photo_laura",
+                    "caption_laura"
+                  ]
+                },
+                "copy_laura": {
+                  "type": "group",
+                  "name": "Review",
+                  "settings": {
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 8,
+                    "width": "custom",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "height": "fit",
+                    "padding-block-start": 20,
+                    "padding-block-end": 24,
+                    "padding-inline-start": 22,
+                    "padding-inline-end": 22
+                  },
+                  "blocks": {
+                    "rating_laura": {
+                      "type": "text",
+                      "name": "Five-star rating",
+                      "settings": {
+                        "text": "<p>★★★★★</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "custom",
+                        "font_size": "1rem",
+                        "line_height": "tight",
+                        "text_color": "#A74735"
+                      }
+                    },
+                    "quote_laura": {
+                      "type": "text",
+                      "name": "Customer quote",
+                      "settings": {
+                        "text": "<p>“Very happy with this cute t-shirt. Great quality”</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "rating_laura",
+                    "quote_laura"
+                  ]
+                }
+              },
+              "block_order": [
+                "media_laura",
+                "copy_laura"
+              ]
+            },
+            "card_aprilia": {
+              "type": "group",
+              "name": "Aprilia",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "gap": 0,
+                "width": "custom",
+                "custom_width": 33,
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_color": "#FEFAF8",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#E1D2C9",
+                "border_radius": 14
+              },
+              "blocks": {
+                "media_aprilia": {
+                  "type": "group",
+                  "name": "Photo and caption",
+                  "settings": {
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 0,
+                    "width": "custom",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "height": "fit"
+                  },
+                  "blocks": {
+                    "photo_aprilia": {
+                      "type": "image",
+                      "name": "Customer photo",
+                      "settings": {
+                        "image": "shopify://shop_images/smashings-review-aprilia.jpg",
+                        "image_ratio": "square",
+                        "width": "fill",
+                        "width_mobile": "fill",
+                        "height": "fit"
+                      }
+                    },
+                    "caption_aprilia": {
+                      "type": "text",
+                      "name": "Reviewer",
+                      "settings": {
+                        "text": "<p><strong>Aprilia</strong></p>",
+                        "width": "fit-content",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "custom",
+                        "font_size": "0.875rem",
+                        "font": "var(--font-body--family)",
+                        "line_height": "tight",
+                        "text_color": "#10352E",
+                        "background": true,
+                        "background_color": "#FEFAF8",
+                        "corner_radius": 50
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "photo_aprilia",
+                    "caption_aprilia"
+                  ]
+                },
+                "copy_aprilia": {
+                  "type": "group",
+                  "name": "Review",
+                  "settings": {
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 8,
+                    "width": "custom",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "height": "fit",
+                    "padding-block-start": 20,
+                    "padding-block-end": 24,
+                    "padding-inline-start": 22,
+                    "padding-inline-end": 22
+                  },
+                  "blocks": {
+                    "rating_aprilia": {
+                      "type": "text",
+                      "name": "Five-star rating",
+                      "settings": {
+                        "text": "<p>★★★★★</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "custom",
+                        "font_size": "1rem",
+                        "line_height": "tight",
+                        "text_color": "#A74735"
+                      }
+                    },
+                    "quote_aprilia": {
+                      "type": "text",
+                      "name": "Customer quote",
+                      "settings": {
+                        "text": "<p>“Wonderful and fun shirt for dragon lovers. It is high quality and fits true-to-size. Shipping was quick.”</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "rating_aprilia",
+                    "quote_aprilia"
+                  ]
+                }
+              },
+              "block_order": [
+                "media_aprilia",
+                "copy_aprilia"
+              ]
+            }
+          },
+          "block_order": [
+            "card_heather",
+            "card_laura",
+            "card_aprilia"
+          ]
+        }
+      },
+      "block_order": [
+        "why_heading",
+        "why_cards"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 26,
+        "section_width": "page-width",
+        "background_color": "#F3E5DF",
+        "padding-block-start": 54,
+        "padding-block-end": 54
+      },
+      "custom_css": [
+        ".layout-panel-flex--row > .group-block { align-self: stretch; min-width: 0; }",
+        ".image-block__image { display: block; width: 100%; }",
+        ".image-block + .text-block { position: absolute; bottom: 12px; left: 12px; }",
+        "@media (max-width: 749px) { .layout-panel-flex--row > .group-block { flex-basis: auto; } }"
+      ]
     }
   },
   "order": [
     "hero_jVaWmY",
     "product_list_fa6P9H",
+    "why_smashings",
     "new_arrivals"
   ]
 }
