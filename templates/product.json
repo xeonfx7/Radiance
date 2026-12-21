@@ -754,7 +754,8 @@
         ".layout-panel-flex--row > .group-block { align-self: stretch; min-width: 0; }",
         ".image-block__image { display: block; width: 100%; }",
         ".image-block + .text-block { position: absolute; bottom: 12px; left: 12px; }",
-        "@media (max-width: 749px) { .layout-panel-flex--row > .group-block { flex-basis: auto; } }"
+        "@media (max-width: 749px) { .layout-panel-flex--row > .group-block { flex-basis: auto; } }",
+        "h2 { font-family: 'RAD Barlow Condensed', sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -0.025em; }"
       ],
       "name": "Why Smashings?",
       "settings": {
