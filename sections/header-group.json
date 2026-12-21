@@ -134,6 +134,7 @@
         "text_color_transparent_collection": ""
       },
       "custom_css": [
+        ".header-logo__image{position:relative;top:-8px}@media(max-width:749px){.header-logo__image{top:-6px}}",
         "@media (max-width: 749px) { .header__drawer { --header-drawer-min-height: 54px; } }"
       ]
     },
