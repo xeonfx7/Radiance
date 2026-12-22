@@ -35,6 +35,13 @@
     body:has(.rad_header_menu_typography)
       #header-component
       .header-menu
+      .menu-list__list-item:not([slot='overflow']) > .menu-list__trigger .menu-list__link-title {
+      padding-inline-end: 4px;
+    }
+
+    body:has(.rad_header_menu_typography)
+      #header-component
+      .header-menu
       .menu-list__list-item:not([slot='overflow']) > .menu-list__trigger > .menu-list__disclosure {
       position: static;
       flex-shrink: 0;
