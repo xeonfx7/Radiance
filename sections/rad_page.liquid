@@ -1,0 +1,20 @@
+{% render 'rad_policy_style' %}
+
+<div class="rad-page__container">
+  <div class="rad-page__title">
+    <h1>{{ page.title | escape }}</h1>
+  </div>
+  <div class="rad-page__body">
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RAD page",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": []
+}
+{% endschema %}

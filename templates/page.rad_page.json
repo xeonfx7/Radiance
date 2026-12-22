@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "rad_page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

@@ -1,6 +1,5 @@
 {%- comment -%}
-  Shopify renders policy pages outside the normal JSON template system. This
-  stylesheet is loaded by a Radiance header section only on policy URLs.
+  Shared styling for Shopify policy pages and the RAD reusable page template.
 {%- endcomment -%}
 <style>
   @font-face {
@@ -11,7 +10,7 @@
     font-display: swap;
   }
 
-  .shopify-policy__container {
+  :is(.shopify-policy__container, .rad-page__container) {
     width: calc(100% - 40px);
     max-width: 880px;
     margin: 40px auto 64px;
@@ -20,12 +19,12 @@
     color: #15362d;
   }
 
-  .shopify-policy__title {
+  :is(.shopify-policy__title, .rad-page__title) {
     text-align: left;
     margin-bottom: 24px;
   }
 
-  .shopify-policy__title h1 {
+  :is(.shopify-policy__title, .rad-page__title) h1 {
     margin: 0;
     font-family: 'RAD Barlow Condensed', sans-serif;
     font-size: clamp(2.6rem, 5vw, 4rem);
@@ -36,7 +35,7 @@
     overflow-wrap: anywhere;
   }
 
-  .shopify-policy__body {
+  :is(.shopify-policy__body, .rad-page__body) {
     padding: 28px 32px;
     border: 1px solid #ddd1c8;
     border-radius: 12px;
@@ -45,24 +44,24 @@
     line-height: 1.65;
   }
 
-  .shopify-policy__body .rte {
+  :is(.shopify-policy__body, .rad-page__body) .rte {
     font-size: 16px;
     line-height: 1.7;
     overflow-wrap: anywhere;
   }
 
-  .shopify-policy__body .rte li + li {
+  :is(.shopify-policy__body, .rad-page__body) .rte li + li {
     margin-top: 0.6em;
   }
 
   @media screen and (max-width: 749px) {
-    .shopify-policy__container {
+    :is(.shopify-policy__container, .rad-page__container) {
       width: calc(100% - 32px);
       margin: 24px auto 40px;
       padding: 24px 16px;
     }
 
-    .shopify-policy__body {
+    :is(.shopify-policy__body, .rad-page__body) {
       padding: 20px;
     }
   }

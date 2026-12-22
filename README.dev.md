@@ -222,3 +222,7 @@ Its product-card custom Liquid block renders `snippets/rad_featured_card_price.l
 ## Policy page styling
 
 Shopify renders policy pages outside the regular JSON template system. The existing RAD header typography section loads `snippets/rad_policy_style.liquid` for paths under `/policies/`, while policy content remains managed in Shopify. The snippet uses `asset_url` for the bundled Help Center heading font, keeping it portable between themes and stores. Preview policy pages in the development theme before publishing; retain the small render call in the RAD header section during updates.
+
+## Reusable information page
+
+`templates/page.rad_page.json` uses `sections/rad_page.liquid` and the same `rad_policy_style` snippet as the policy pages. It displays the assigned Shopify page's title and rich-text content. Preview with `/pages/YOUR-PAGE-HANDLE?view=rad_page`, then assign **rad_page** to a page in Shopify Admin after review. The default page template remains unchanged.
