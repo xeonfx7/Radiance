@@ -18,7 +18,7 @@
         "background_color": "#FAF6F2",
         "gap": 18,
         "padding-block-start": 52,
-        "padding-block-end": 38
+        "padding-block-end": 24
       },
       "blocks": {
         "help_typography_1": {
@@ -38,162 +38,15 @@
             "text": "<p>Looking for your order, a size guide, or help with a purchase? Start with a topic below or <a href=\"/pages/contact-us\">contact us</a>.</p>",
             "type_preset": "rte"
           }
-        },
-        "help_topics_4": {
-          "type": "group",
-          "name": "Help topics",
-          "settings": {
-            "content_direction": "row",
-            "width": "fill",
-            "height": "fit",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "vertical_on_mobile": false,
-            "gap": 12
-          },
-          "blocks": {
-            "help_orders_shipping_5": {
-              "type": "group",
-              "name": "Orders & shipping",
-              "settings": {
-                "content_direction": "column",
-                "width": "fill",
-                "height": "fit",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "background_color": "#FFFFFF",
-                "border": "solid",
-                "border_width": 1,
-                "border_color": "#DDD1C8",
-                "border_radius": 12,
-                "padding-block-start": 18,
-                "padding-block-end": 18,
-                "padding-inline-start": 18,
-                "padding-inline-end": 18
-              },
-              "blocks": {
-                "help_copy_6": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p><strong><a href=\"#orders-shipping\">Orders &amp; shipping</a></strong></p><p>Tracking, delivery, and order changes.</p>",
-                    "type_preset": "rte"
-                  }
-                }
-              },
-              "block_order": [
-                "help_copy_6"
-              ]
-            },
-            "help_returns_exchanges_7": {
-              "type": "group",
-              "name": "Returns & exchanges",
-              "settings": {
-                "content_direction": "column",
-                "width": "fill",
-                "height": "fit",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "background_color": "#FFFFFF",
-                "border": "solid",
-                "border_width": 1,
-                "border_color": "#DDD1C8",
-                "border_radius": 12,
-                "padding-block-start": 18,
-                "padding-block-end": 18,
-                "padding-inline-start": 18,
-                "padding-inline-end": 18
-              },
-              "blocks": {
-                "help_copy_8": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p><strong><a href=\"#returns-exchanges\">Returns &amp; exchanges</a></strong></p><p>Returns, replacements, and issues with an item.</p>",
-                    "type_preset": "rte"
-                  }
-                }
-              },
-              "block_order": [
-                "help_copy_8"
-              ]
-            },
-            "help_size_fit_9": {
-              "type": "group",
-              "name": "Size & fit",
-              "settings": {
-                "content_direction": "column",
-                "width": "fill",
-                "height": "fit",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "background_color": "#FFFFFF",
-                "border": "solid",
-                "border_width": 1,
-                "border_color": "#DDD1C8",
-                "border_radius": 12,
-                "padding-block-start": 18,
-                "padding-block-end": 18,
-                "padding-inline-start": 18,
-                "padding-inline-end": 18
-              },
-              "blocks": {
-                "help_copy_10": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p><strong><a href=\"#size-fit\">Size &amp; fit</a></strong></p><p>Shirt sizing and jewelry measurements.</p>",
-                    "type_preset": "rte"
-                  }
-                }
-              },
-              "block_order": [
-                "help_copy_10"
-              ]
-            },
-            "help_product_care_11": {
-              "type": "group",
-              "name": "Product care",
-              "settings": {
-                "content_direction": "column",
-                "width": "fill",
-                "height": "fit",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "background_color": "#FFFFFF",
-                "border": "solid",
-                "border_width": 1,
-                "border_color": "#DDD1C8",
-                "border_radius": 12,
-                "padding-block-start": 18,
-                "padding-block-end": 18,
-                "padding-inline-start": 18,
-                "padding-inline-end": 18
-              },
-              "blocks": {
-                "help_copy_12": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p><strong><a href=\"#product-care\">Product care</a></strong></p><p>Materials, washing, and care for your purchase.</p>",
-                    "type_preset": "rte"
-                  }
-                }
-              },
-              "block_order": [
-                "help_copy_12"
-              ]
-            }
-          },
-          "block_order": [
-            "help_orders_shipping_5",
-            "help_returns_exchanges_7",
-            "help_product_care_11",
-            "help_size_fit_9"
-          ]
         }
       },
       "block_order": [
         "help_typography_1",
         "help_title_2",
-        "help_intro_3",
-        "help_topics_4"
+        "help_intro_3"
       ],
       "custom_css": [
         "h1{font-family:\"RAD Barlow Condensed\",sans-serif;font-weight:800;font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:#15362D;}",
-        ".layout-panel-flex--row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;}",
-        "@media(max-width:749px){.layout-panel-flex--row{grid-template-columns:repeat(2,minmax(0,1fr));}}",
         "p{margin-block:.3em;} a{color:#15362D;text-underline-offset:.2em;}"
       ]
     },
@@ -201,69 +54,94 @@
       "type": "section",
       "name": "Order tracking",
       "settings": {
-        "content_direction": "row",
+        "content_direction": "column",
         "section_width": "page-width",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "center",
-        "gap": 18,
-        "background_color": "#F3E5DF",
-        "padding-block-start": 28,
-        "padding-block-end": 28
+        "background_color": "#FFFFFF",
+        "padding-block-start": 24,
+        "padding-block-end": 0
       },
       "blocks": {
-        "help_copy_13": {
+        "help_order_tracking_panel": {
           "type": "group",
-          "name": "Order tracking copy",
+          "name": "Order tracking panel",
           "settings": {
-            "content_direction": "column",
-            "width": "custom",
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "center",
+            "width": "fill",
             "height": "fit",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "custom_width": 68,
-            "gap": 8
+            "gap": 20,
+            "background_color": "#10352E",
+            "border": "solid",
+            "border_width": 1,
+            "border_color": "#10352E",
+            "border_radius": 14,
+            "padding-block-start": 22,
+            "padding-block-end": 22,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
           },
           "blocks": {
-            "help_heading_14": {
-              "type": "text",
+            "help_copy_13": {
+              "type": "group",
+              "name": "Order tracking copy",
               "settings": {
-                "text": "<h2>Where’s my order?</h2>",
-                "type_preset": "h3"
-              }
+                "content_direction": "column",
+                "width": "custom",
+                "height": "fit",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "custom_width": 72,
+                "gap": 8
+              },
+              "blocks": {
+                "help_heading_14": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Where’s my order?</h2>",
+                    "type_preset": "h3"
+                  }
+                },
+                "help_description_15": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Once your order ships, use the tracking link in your shipping confirmation email. If you can’t find it, have your order number and the email you used at checkout handy.</p>",
+                    "type_preset": "rte"
+                  }
+                }
+              },
+              "block_order": [
+                "help_heading_14",
+                "help_description_15"
+              ]
             },
-            "help_description_15": {
-              "type": "text",
+            "help_contact_16": {
+              "type": "button",
               "settings": {
-                "text": "<p>Open your shipping confirmation email and follow the tracking link. If you can’t find it, have your order number and checkout email handy when you contact us.</p>",
-                "type_preset": "rte"
+                "label": "Contact support",
+                "link": "/pages/contact-us",
+                "style_class": "button-custom",
+                "custom_button_background": "#FAF6F2",
+                "custom_button_text": "#10352E",
+                "custom_button_border": "#FAF6F2",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
               }
             }
           },
           "block_order": [
-            "help_heading_14",
-            "help_description_15"
+            "help_copy_13",
+            "help_contact_16"
           ]
-        },
-        "help_contact_16": {
-          "type": "button",
-          "settings": {
-            "label": "Get order help",
-            "link": "/pages/contact-us",
-            "style_class": "button-custom",
-            "custom_button_background": "#A74735",
-            "custom_button_text": "#FFFFFF",
-            "custom_button_border": "#A74735",
-            "width": "fit-content",
-            "width_mobile": "fit-content"
-          }
         }
       },
       "block_order": [
-        "help_copy_13",
-        "help_contact_16"
+        "help_order_tracking_panel"
       ],
       "custom_css": [
-        "h2{color:#15362D;}"
+        ".section-content-wrapper{max-width:840px;margin-inline:auto;width:100%;}",
+        "h2{color:#fff;font-family:\"RAD Barlow Condensed\",sans-serif;font-size:clamp(1.8rem,3vw,2.2rem);font-weight:800;line-height:1.05;text-transform:uppercase;}",
+        "p{color:#fff;}"
       ]
     },
     "help_faq": {
@@ -274,7 +152,7 @@
         "section_width": "page-width",
         "background_color": "#FFFFFF",
         "gap": 20,
-        "padding-block-start": 38,
+        "padding-block-start": 20,
         "padding-block-end": 46
       },
       "blocks": {
@@ -822,10 +700,176 @@
       "custom_css": [
         "h2{color:#15362D;}"
       ]
+    },
+    "help_topics": {
+      "type": "section",
+      "name": "Help topic shortcuts",
+      "blocks": {
+        "help_topics_4": {
+          "type": "group",
+          "name": "Help topics",
+          "settings": {
+            "content_direction": "row",
+            "width": "fill",
+            "height": "fit",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": false,
+            "gap": 12
+          },
+          "blocks": {
+            "help_orders_shipping_5": {
+              "type": "group",
+              "name": "Orders & shipping",
+              "settings": {
+                "content_direction": "column",
+                "width": "fill",
+                "height": "fit",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "background_color": "#FFFFFF",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#DDD1C8",
+                "border_radius": 12,
+                "padding-block-start": 18,
+                "padding-block-end": 18,
+                "padding-inline-start": 18,
+                "padding-inline-end": 18
+              },
+              "blocks": {
+                "help_copy_6": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong><a href=\"#orders-shipping\">Orders &amp; shipping</a></strong></p><p>Tracking, delivery, and order changes.</p>",
+                    "type_preset": "rte"
+                  }
+                }
+              },
+              "block_order": [
+                "help_copy_6"
+              ]
+            },
+            "help_returns_exchanges_7": {
+              "type": "group",
+              "name": "Returns & exchanges",
+              "settings": {
+                "content_direction": "column",
+                "width": "fill",
+                "height": "fit",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "background_color": "#FFFFFF",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#DDD1C8",
+                "border_radius": 12,
+                "padding-block-start": 18,
+                "padding-block-end": 18,
+                "padding-inline-start": 18,
+                "padding-inline-end": 18
+              },
+              "blocks": {
+                "help_copy_8": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong><a href=\"#returns-exchanges\">Returns &amp; exchanges</a></strong></p><p>Returns, replacements, and issues with an item.</p>",
+                    "type_preset": "rte"
+                  }
+                }
+              },
+              "block_order": [
+                "help_copy_8"
+              ]
+            },
+            "help_size_fit_9": {
+              "type": "group",
+              "name": "Size & fit",
+              "settings": {
+                "content_direction": "column",
+                "width": "fill",
+                "height": "fit",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "background_color": "#FFFFFF",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#DDD1C8",
+                "border_radius": 12,
+                "padding-block-start": 18,
+                "padding-block-end": 18,
+                "padding-inline-start": 18,
+                "padding-inline-end": 18
+              },
+              "blocks": {
+                "help_copy_10": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong><a href=\"#size-fit\">Size &amp; fit</a></strong></p><p>Shirt sizing and jewelry measurements.</p>",
+                    "type_preset": "rte"
+                  }
+                }
+              },
+              "block_order": [
+                "help_copy_10"
+              ]
+            },
+            "help_product_care_11": {
+              "type": "group",
+              "name": "Product care",
+              "settings": {
+                "content_direction": "column",
+                "width": "fill",
+                "height": "fit",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "background_color": "#FFFFFF",
+                "border": "solid",
+                "border_width": 1,
+                "border_color": "#DDD1C8",
+                "border_radius": 12,
+                "padding-block-start": 18,
+                "padding-block-end": 18,
+                "padding-inline-start": 18,
+                "padding-inline-end": 18
+              },
+              "blocks": {
+                "help_copy_12": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong><a href=\"#product-care\">Product care</a></strong></p><p>Materials, washing, and care for your purchase.</p>",
+                    "type_preset": "rte"
+                  }
+                }
+              },
+              "block_order": [
+                "help_copy_12"
+              ]
+            }
+          },
+          "block_order": [
+            "help_orders_shipping_5",
+            "help_returns_exchanges_7",
+            "help_product_care_11",
+            "help_size_fit_9"
+          ]
+        }
+      },
+      "block_order": [
+        "help_topics_4"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "section_width": "page-width",
+        "background_color": "#FAF6F2",
+        "padding-block-start": 12,
+        "padding-block-end": 34
+      },
+      "custom_css": [
+        ".layout-panel-flex--row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;}",
+        "@media(max-width:749px){.layout-panel-flex--row{grid-template-columns:repeat(2,minmax(0,1fr));}}",
+        "p{margin-block:.3em;} a{color:#15362D;text-underline-offset:.2em;}"
+      ]
     }
   },
   "order": [
     "help_intro",
+    "help_topics",
     "help_tracking",
     "help_faq",
     "help_contact"
