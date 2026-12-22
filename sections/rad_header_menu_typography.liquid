@@ -5,8 +5,8 @@
 
 <span class="rad_header_menu_typography" hidden aria-hidden="true"></span>
 
-{%- if request.path contains '/policies/shipping-policy' -%}
-  {% render 'rad_shipping_policy_style' %}
+{%- if request.path contains '/policies/' -%}
+  {% render 'rad_policy_style' %}
 {%- endif -%}
 
 {% stylesheet %}

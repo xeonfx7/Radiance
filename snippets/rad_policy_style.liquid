@@ -1,6 +1,6 @@
 {%- comment -%}
   Shopify renders policy pages outside the normal JSON template system. This
-  stylesheet is loaded by a Radiance header section only on the shipping URL.
+  stylesheet is loaded by a Radiance header section only on policy URLs.
 {%- endcomment -%}
 <style>
   @font-face {
@@ -33,6 +33,7 @@
     line-height: 1;
     text-transform: uppercase;
     color: #15362d;
+    overflow-wrap: anywhere;
   }
 
   .shopify-policy__body {

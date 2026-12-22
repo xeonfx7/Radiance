@@ -219,6 +219,6 @@ Its product-card custom Liquid block renders `snippets/rad_featured_card_price.l
 
 `sections/rad_header_menu_typography.liquid` is included in the header group to style only the desktop primary menu as 16px DM Sans semibold title case. It also gives a `/collections/sale` menu link the reference red. Keep this section separate from Horizon’s `_header-menu` block when updating the theme.
 
-## Shipping policy styling
+## Policy page styling
 
-Shopify renders policy pages outside the regular JSON template system. The existing RAD header typography section loads `snippets/rad_shipping_policy_style.liquid` only for `/policies/shipping-policy`, so the policy content remains managed in Shopify and other policy pages keep their original styles. The snippet uses `asset_url` for the bundled Help Center heading font, keeping it portable between themes and stores. Preview the policy page in the development theme before publishing; retain the small render call in the RAD header section during updates.
+Shopify renders policy pages outside the regular JSON template system. The existing RAD header typography section loads `snippets/rad_policy_style.liquid` for paths under `/policies/`, while policy content remains managed in Shopify. The snippet uses `asset_url` for the bundled Help Center heading font, keeping it portable between themes and stores. Preview policy pages in the development theme before publishing; retain the small render call in the RAD header section during updates.
