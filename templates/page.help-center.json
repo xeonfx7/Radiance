@@ -273,7 +273,7 @@
         "content_direction": "column",
         "section_width": "page-width",
         "background_color": "#FFFFFF",
-        "gap": 30,
+        "gap": 20,
         "padding-block-start": 38,
         "padding-block-end": 46
       },
@@ -286,7 +286,14 @@
             "width": "fill",
             "height": "fit",
             "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 10
+            "gap": 10,
+            "background_color": "#FFFFFF",
+            "border": "solid",
+            "border_width": 1,
+            "border_color": "#DDD1C8",
+            "border_radius": 14,
+            "padding-block-start": 14,
+            "padding-block-end": 8
           },
           "blocks": {
             "help_anchor_18": {
@@ -323,7 +330,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Open the shipping confirmation email and follow its tracking link. If you can’t find the email or need help with a delivery, <a href=\"/pages/contact-us\">contact support</a> with your order number and the email address you used at checkout.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -343,7 +352,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>If you need to change an address or an item, <a href=\"/pages/contact-us\">contact support</a> as soon as you can. Include your order number and the change you’d like to make so we can check what’s possible.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -363,7 +374,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Delivery timing depends on the item and destination. See our <a href=\"/policies/shipping-policy\">shipping policy</a> for more details. When your order ships, check your confirmation email for tracking.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -383,7 +396,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Add your items to your cart and enter your shipping address at checkout. You’ll see the shipping options and any free shipping that applies to your order.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -414,7 +429,14 @@
             "width": "fill",
             "height": "fit",
             "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 10
+            "gap": 10,
+            "background_color": "#FFFFFF",
+            "border": "solid",
+            "border_width": 1,
+            "border_color": "#DDD1C8",
+            "border_radius": 14,
+            "padding-block-start": 14,
+            "padding-block-end": 8
           },
           "blocks": {
             "help_anchor_28": {
@@ -451,7 +473,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Check the <a href=\"/policies/refund-policy\">refund policy</a> for eligibility and instructions. If you need help, <a href=\"/pages/contact-us\">contact support</a> with your order number and the item in question.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -471,7 +495,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Please <a href=\"/pages/contact-us\">contact support</a> with your order number and a description of what arrived. If you have a photo of the item or the damage, include it when you email us.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -491,7 +517,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>If you just placed your order, <a href=\"/pages/contact-us\">contact us</a> as soon as possible with your order number and the size you need. If it’s already shipped, check our <a href=\"/policies/refund-policy\">refund policy</a> and ask us about options for your item.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -521,7 +549,14 @@
             "width": "fill",
             "height": "fit",
             "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 10
+            "gap": 10,
+            "background_color": "#FFFFFF",
+            "border": "solid",
+            "border_width": 1,
+            "border_color": "#DDD1C8",
+            "border_radius": 14,
+            "padding-block-start": 14,
+            "padding-block-end": 8
           },
           "blocks": {
             "help_anchor_36": {
@@ -558,7 +593,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Start with the fit notes and size chart on the product listing, when available. Lay a shirt you like flat and measure across the chest from armpit to armpit. Compare that measurement with the chart. If you need help choosing a size, <a href=\"/pages/contact-us\">contact us</a> with a link to the shirt.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -578,7 +615,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Check the product details for chain lengths, pendant dimensions, or other measurements. If the listing is missing a measurement you need, <a href=\"/pages/contact-us\">contact support</a> with a link to the item.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -607,7 +646,14 @@
             "width": "fill",
             "height": "fit",
             "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 10
+            "gap": 10,
+            "background_color": "#FFFFFF",
+            "border": "solid",
+            "border_width": 1,
+            "border_color": "#DDD1C8",
+            "border_radius": 14,
+            "padding-block-start": 14,
+            "padding-block-end": 8
           },
           "blocks": {
             "help_anchor_44": {
@@ -644,7 +690,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Follow the care label on the garment and any instructions in the product listing. If you have a question about a specific shirt or print, <a href=\"/pages/contact-us\">contact support</a> with the product name.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -664,7 +712,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Check the product listing or packaging for care instructions for your piece. If you’re unsure what’s safe for its materials or finish, <a href=\"/pages/contact-us\">contact support</a> with the product name before using a cleaner.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -684,7 +734,9 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Check the product details for the shirt’s fabric or the jewelry’s materials and finish. If you need details for a particular item or color, <a href=\"/pages/contact-us\">contact us</a> with a link to the listing.</p>",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "none"
                       }
                     }
                   },
@@ -715,8 +767,11 @@
       ],
       "custom_css": [
         ".help-anchor{display:block;scroll-margin-top:124px;}",
-        "h2{color:#15362D;}",
-        ".section-content-wrapper{max-width:880px;margin-inline:auto;width:100%;}"
+        "h2{color:#15362D;font-size:clamp(1.625rem,2.55vw,2.125rem);margin-block-end:5px;}",
+        ".section-content-wrapper{max-width:840px;margin-inline:auto;width:100%;}",
+        ".group-block{padding-inline:clamp(16px,2vw,24px);}",
+        ".accordion .details__header{font-size:clamp(1rem,1.4vw,1.0625rem);font-weight:600;line-height:1.4;min-height:56px;}",
+        ".accordion .details-content{padding-block-start:6px;padding-block-end:17px;}"
       ]
     },
     "help_contact": {
