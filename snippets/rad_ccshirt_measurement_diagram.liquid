@@ -1,0 +1,74 @@
+{%- if guide_page.handle == 'comfort-colors-1717-size-guide' -%}
+  <figure class="rad_ccshirt_measurement_diagram">
+    <svg
+      viewBox="10 14 360 302"
+      width="360"
+      height="302"
+      role="img"
+      aria-label="T-shirt laid flat. A runs across the chest below the armholes, B runs from shoulder to hem, and C runs from the center back of the collar to the sleeve edge."
+    >
+      <path
+        d="M155 29C142 31 122 34 104 42C87 50 65 68 48 84L22 109L71 150L91 129
+           C90 177 90 233 93 302Q190 309 287 302C290 233 290 177 289 129
+           L309 150L358 109L332 84C315 68 293 50 276 42C258 34 238 31 225 29
+           C209 56 171 56 155 29Z"
+        fill="#e8eee8"
+        stroke="#15362d"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+      <g fill="none" stroke="#748a80" stroke-width="1.1" stroke-linecap="round">
+        <path d="M155 29Q190 36 225 29" stroke-dasharray="3 3" />
+        <path d="M151 31C167 61 213 61 229 31M28 105L76 144M352 105L304 144M94 294Q190 301 286 294" />
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+        <path d="M93 147H287M100 141L93 147l7 6M280 141l7 6-7 6" stroke="#15362d" />
+        <path d="M147 32V303M141 38l6-6 6 6M141 297l6 6 6-6" stroke="#a74735" />
+        <path d="M190 32C215 29 247 32 276 43C304 54 329 82 350 115M197 26l-7 6 7 5M342 113l8 2-1-8" stroke="#425878" />
+      </g>
+      <g font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+        <text x="218" y="134" fill="#15362d">A</text>
+        <text x="132" y="237" fill="#a74735">B</text>
+        <text x="271" y="73" fill="#425878">C</text>
+      </g>
+    </svg>
+    <figcaption>
+      <span><strong>A</strong> Chest width</span>
+      <span><strong>B</strong> Body length</span>
+      <span><strong>C</strong> Sleeve from center back</span>
+    </figcaption>
+  </figure>
+
+  {% style %}
+    .rad_ccshirt_measurement_diagram {
+      margin: 0 0 1.5rem;
+      padding: clamp(.75rem, 3vw, 1.25rem);
+      border: 1px solid #ddd1c8;
+      border-radius: 12px;
+      background: #fff;
+      color: #15362d;
+    }
+
+    .rad_ccshirt_measurement_diagram svg {
+      display: block;
+      width: min(100%, 320px);
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .rad_ccshirt_measurement_diagram figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .35rem .9rem;
+      margin-block-start: .65rem;
+      font-size: .875rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .rad_ccshirt_measurement_diagram figcaption strong {
+      margin-inline-end: .2rem;
+    }
+  {% endstyle %}
+{%- endif -%}

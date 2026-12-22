@@ -5,6 +5,7 @@
     <h1>{{ page.title | escape }}</h1>
   </div>
   <div class="rad-page__body">
+    {% render 'rad_ccshirt_measurement_diagram', guide_page: page %}
     <div class="rte">{{ page.content }}</div>
   </div>
 </div>
