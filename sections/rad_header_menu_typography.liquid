@@ -31,6 +31,17 @@
       --menu-top-level-font-color: #b72c28;
       --menu-top-level-font-color-rgb: 183, 44, 40;
     }
+
+    body:has(.rad_header_menu_typography)
+      #header-component
+      .header-menu
+      .menu-list__list-item:not([slot='overflow']) > .menu-list__trigger > .menu-list__disclosure {
+      position: static;
+      flex-shrink: 0;
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
   }
 {% endstylesheet %}
 

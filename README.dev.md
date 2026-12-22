@@ -217,7 +217,7 @@ Its product-card custom Liquid block renders `snippets/rad_featured_card_price.l
 
 ## Desktop menu typography
 
-`sections/rad_header_menu_typography.liquid` is included in the header group to style only the desktop primary menu as 16px DM Sans semibold title case. It also gives a `/collections/sale` menu link the reference red. Keep this section separate from Horizon’s `_header-menu` block when updating the theme.
+`sections/rad_header_menu_typography.liquid` is included in the header group to style the desktop primary menu as 16px DM Sans semibold title case and show the existing submenu arrows. It also gives a `/collections/sale` menu link the reference red. Keep this section separate from Horizon’s `_header-menu` block when updating the theme.
 
 ## Policy page styling
 
