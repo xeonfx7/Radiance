@@ -1,6 +1,6 @@
 {%- doc -%}
   Formats the Color and Size option labels for the Comfort Colors shirt template
-  and places an optional size-guide link beside the Size label.
+  and places an optional size-guide popup or link beside the Size label.
 {%- enddoc -%}
 
 <span
@@ -10,7 +10,47 @@
   {{ block.shopify_attributes }}
 ></span>
 
-{%- if block.settings.size_guide_url != blank -%}
+{%- assign guide_page = block.settings.size_guide_page -%}
+{%- if guide_page != blank -%}
+  <script src="{{ 'dialog.js' | asset_url }}" type="module"></script>
+  {% render 'dialog-styles' %}
+  <button
+    type="button"
+    class="rad_ccshirt_size_guide"
+    on:click="#rad-size-guide-{{ block.id }}/showDialog"
+    aria-haspopup="dialog"
+    aria-controls="rad-size-guide-dialog-{{ block.id }}"
+    hidden
+  >
+    {{- block.settings.size_guide_label | escape -}}
+  </button>
+  <dialog-component id="rad-size-guide-{{ block.id }}">
+    <dialog
+      id="rad-size-guide-dialog-{{ block.id }}"
+      ref="dialog"
+      class="dialog-modal rad_ccshirt_size_dialog"
+      aria-labelledby="rad-size-guide-heading-{{ block.id }}"
+      scroll-lock
+    >
+      <header class="rad_ccshirt_size_dialog_header">
+        <h2 id="rad-size-guide-heading-{{ block.id }}">{{ guide_page.title | escape }}</h2>
+        <button
+          type="button"
+          class="rad_ccshirt_size_dialog_close"
+          on:click="/closeDialog"
+          aria-label="{{ 'accessibility.close_dialog' | t }}"
+        >
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </button>
+      </header>
+      <div class="rad_ccshirt_size_dialog_content">
+        {% render 'rad_ccshirt_measurement_diagram', guide_page: guide_page %}
+        <div class="rte">{{ guide_page.content }}</div>
+        <a class="rad_ccshirt_size_dialog_full_link" href="{{ guide_page.url }}">View full size guide</a>
+      </div>
+    </dialog>
+  </dialog-component>
+{%- elsif block.settings.size_guide_url != blank -%}
   <a
     class="rad_ccshirt_size_guide"
     href="{{ block.settings.size_guide_url }}"
@@ -33,6 +73,11 @@
     productDetails.dataset.radCcshirtOptionLabels = 'true';
 
     const sizeGuide = productDetails.querySelector('.rad_ccshirt_size_guide');
+    const sizeDialog = productDetails.querySelector('dialog-component[id^="rad-size-guide-"]');
+
+    sizeDialog?.addEventListener('dialog:close', () => {
+      if (sizeGuide?.isConnected) sizeGuide.focus();
+    });
 
     const updateOptionLabels = () => {
       picker.querySelectorAll('.variant-option').forEach((fieldset) => {
@@ -69,7 +114,7 @@
         }
 
         if (normalizedName === 'size' && sizeGuide) {
-          legend.append(sizeGuide);
+          if (sizeGuide.parentElement !== legend) legend.append(sizeGuide);
           sizeGuide.hidden = false;
         }
       });
@@ -126,13 +171,95 @@
     line-height: 21px;
     text-decoration: none;
     white-space: nowrap;
+    background: transparent;
+    cursor: pointer;
   }
 
   .product-details:has(.rad_ccshirt_option_labels) .rad_ccshirt_size_guide:hover {
     text-decoration: underline;
   }
 
+  .rad_ccshirt_size_dialog {
+    width: min(720px, calc(100vw - 32px));
+    max-width: 720px;
+    max-height: min(85dvh, 900px);
+    padding: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: #15362d;
+    font-family: var(--font-body--family);
+    overflow: auto;
+  }
+
+  .rad_ccshirt_size_dialog_header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #ddd1c8;
+    background: #fff;
+  }
+
+  .rad_ccshirt_size_dialog_header h2 {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-body--family);
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .rad_ccshirt_size_dialog_close {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #ddd1c8;
+    border-radius: 50%;
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .rad_ccshirt_size_dialog_close svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .rad_ccshirt_size_dialog_content {
+    padding: 24px;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .rad_ccshirt_size_dialog_content .rte {
+    overflow-x: auto;
+  }
+
+  .rad_ccshirt_size_dialog_full_link {
+    display: inline-block;
+    margin-top: 24px;
+    color: inherit;
+    font-weight: 700;
+  }
+
   @media screen and (max-width: 749px) {
+    .rad_ccshirt_size_dialog {
+      width: calc(100vw - 24px);
+      height: auto;
+      max-height: calc(100dvh - 24px);
+    }
+
+    .rad_ccshirt_size_dialog_header,
+    .rad_ccshirt_size_dialog_content {
+      padding: 16px;
+    }
+
     /* Compact the Color and Size rows, while retaining 44px size targets. */
     .product-details:has(.rad_ccshirt_option_labels) .variant-option--buttons legend {
       margin-block-end: 4px;
@@ -200,6 +327,11 @@
   "name": "RAD CC option labels",
   "tag": null,
   "settings": [
+    {
+      "type": "page",
+      "id": "size_guide_page",
+      "label": "Size guide popup page"
+    },
     {
       "type": "url",
       "id": "size_guide_url",
