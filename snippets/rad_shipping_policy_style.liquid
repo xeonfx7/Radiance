@@ -1,0 +1,62 @@
+{%- comment -%}
+  Shopify renders policy pages outside the normal JSON template system. This
+  stylesheet is loaded by a Radiance header section only on the shipping URL.
+{%- endcomment -%}
+<style>
+  @font-face {
+    font-family: 'RAD Barlow Condensed';
+    src: url('{{ 'rad-barlow-condensed-800.ttf' | asset_url }}') format('truetype');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+  }
+
+  .shopify-policy__container {
+    width: calc(100% - 40px);
+    max-width: 880px;
+    margin: 40px auto 64px;
+    padding: 40px;
+    background: #faf6f2;
+    color: #15362d;
+  }
+
+  .shopify-policy__title {
+    text-align: left;
+    margin-bottom: 24px;
+  }
+
+  .shopify-policy__title h1 {
+    margin: 0;
+    font-family: 'RAD Barlow Condensed', sans-serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #15362d;
+  }
+
+  .shopify-policy__body {
+    padding: 28px 32px;
+    border: 1px solid #ddd1c8;
+    border-radius: 12px;
+    background: #fff;
+    font-family: var(--font-body--family);
+    line-height: 1.65;
+  }
+
+  .shopify-policy__body .rte {
+    overflow-wrap: anywhere;
+  }
+
+  @media screen and (max-width: 749px) {
+    .shopify-policy__container {
+      width: calc(100% - 32px);
+      margin: 24px auto 40px;
+      padding: 24px 16px;
+    }
+
+    .shopify-policy__body {
+      padding: 20px;
+    }
+  }
+</style>

@@ -5,6 +5,10 @@
 
 <span class="rad_header_menu_typography" hidden aria-hidden="true"></span>
 
+{%- if request.path contains '/policies/shipping-policy' -%}
+  {% render 'rad_shipping_policy_style' %}
+{%- endif -%}
+
 {% stylesheet %}
   @media screen and (min-width: 750px) {
     body:has(.rad_header_menu_typography) #header-component .header-menu .menu-list {
