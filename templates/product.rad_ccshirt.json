@@ -249,7 +249,7 @@
             "rad_ccshirt_option_labels": {
               "type": "rad_ccshirt_option_labels",
               "settings": {
-                "size_guide_url": "",
+                "size_guide_url": "/pages/comfort-colors-1717-size-guide",
                 "size_guide_label": "Find my size"
               },
               "blocks": {}
