@@ -13,13 +13,68 @@
   "sections": {
     "rad_email_popup": {
       "type": "rad_email_popup",
-      "settings": { "enabled": false }
+      "settings": {
+        "enabled": true,
+        "layout": "centered",
+        "delay_seconds": 10,
+        "dismiss_days": 7,
+        "devices": "all",
+        "page_scope": "all",
+        "heading": "Join our community",
+        "message": "<p>Sign up for updates, new arrivals, and special offers.</p>",
+        "email_placeholder": "Your email address",
+        "button_label": "Sign me up",
+        "consent_text": "<p>By signing up, you agree to receive marketing emails. You can unsubscribe at any time.</p>",
+        "success_message": "Thanks for signing up! Please check your email for any confirmation.",
+        "customer_tag": "rad-email-popup",
+        "dismiss_label": "No thanks",
+        "background_color": "#15362d",
+        "text_color": "#ffffff",
+        "button_color": "#ffffff",
+        "button_text_color": "#15362d"
+      }
     },
     "newsletter": {
       "type": "section",
       "blocks": {
         "newsletter_copy": {
           "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "custom",
+            "custom_width": 48,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
           "blocks": {
             "newsletter_heading": {
               "type": "text",
@@ -35,6 +90,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -42,7 +98,8 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              }
+              },
+              "blocks": {}
             },
             "newsletter_description": {
               "type": "text",
@@ -58,6 +115,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -65,23 +123,14 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              }
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "newsletter_heading",
             "newsletter_description"
-          ],
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "width": "custom",
-            "width_mobile": "fill",
-            "height": "fit",
-            "gap": 8,
-            "custom_width": 48
-          }
+          ]
         },
         "email_signup": {
           "type": "email-signup",
@@ -89,18 +138,21 @@
             "width": "custom",
             "custom_width": 42,
             "heading": "",
+            "heading_text_color": "",
             "heading_preset": "h3",
             "border_style": "all",
             "input_style": "custom",
             "border_width": 1,
             "border_radius": 4,
-            "input_background_color": "#FEFAF8",
-            "input_border_color": "#FEFAF8",
+            "input_background_color": "#fefaf8",
+            "input_text_color": "#142432",
+            "input_border_color": "#fefaf8",
             "input_type_preset": "paragraph",
             "style_class": "button-custom",
-            "custom_button_background": "#A74735",
-            "custom_button_text": "#FFFFFF",
-            "custom_button_border": "#A74735",
+            "custom_button_background": "#a74735",
+            "custom_button_text": "#ffffff",
+            "custom_button_border": "#a74735",
+            "link_text_color": "",
             "display_type": "text",
             "label": "Sign up",
             "integrated_button": false,
@@ -108,9 +160,9 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "input_text_color": "#142432"
-          }
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -118,16 +170,35 @@
         "email_signup"
       ],
       "custom_css": [
-        ".email-signup__input,.email-signup__button--text{min-height:52px;padding:12px 20px}.email-signup__button--text{min-width:132px}@media(max-width:749px){.section-content-wrapper:has(>.email-signup-block){display:grid;grid-template-columns:minmax(0,1fr);padding-block:38px}.section-content-wrapper>.email-signup-block{width:100%}}"
+        ".email-signup__input,.email-signup__button--text {min-height: 52px; padding: 12px 20px;}",
+        ".email-signup__button--text {min-width: 132px;}",
+        "@media (max-width: 749px) {.section-content-wrapper:has(> .email-signup-block) {display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 38px; } .section-content-wrapper > .email-signup-block {width: 100%; }}"
       ],
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
         "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
         "gap": 28,
         "section_width": "page-width",
-        "background_color": "#10352E",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#10352e",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 68,
         "padding-block-end": 68
       }
@@ -137,16 +208,62 @@
       "blocks": {
         "footer_brand": {
           "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
           "blocks": {
             "footer_logo": {
               "type": "logo",
               "settings": {
+                "inverse": false,
+                "font": "heading",
+                "text_color": "",
                 "unit": "pixel",
+                "percent_width": 100,
                 "pixel_height": 48,
                 "custom_mobile_size": true,
                 "unit_mobile": "pixel",
-                "pixel_height_mobile": 40
-              }
+                "percent_width_mobile": 100,
+                "pixel_height_mobile": 40,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "footer_tagline": {
               "type": "text",
@@ -162,6 +279,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -169,7 +287,8 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              }
+              },
+              "blocks": {}
             },
             "footer_contact": {
               "type": "text",
@@ -185,6 +304,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -192,62 +312,75 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              }
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "footer_logo",
             "footer_tagline",
             "footer_contact"
-          ],
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "gap": 8
-          }
+          ]
         },
         "footer_shop": {
           "type": "menu",
           "settings": {
             "menu": "smashings-footer-shop",
             "heading": "Shop",
-            "heading_preset": "h5",
-            "link_preset": "paragraph",
             "menu_spacing": 12,
             "show_as_accordion": true,
             "accordion_icon": "plus",
-            "accordion_dividers": true
-          }
+            "accordion_dividers": true,
+            "background_color": "",
+            "text_color": "",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "footer_help": {
           "type": "menu",
           "settings": {
             "menu": "smashings-footer-help",
             "heading": "Help",
-            "heading_preset": "h5",
-            "link_preset": "paragraph",
             "menu_spacing": 12,
             "show_as_accordion": true,
             "accordion_icon": "plus",
-            "accordion_dividers": true
-          }
+            "accordion_dividers": true,
+            "background_color": "",
+            "text_color": "",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "footer_about": {
           "type": "menu",
           "settings": {
             "menu": "smashings-footer-about",
             "heading": "About Smashings",
-            "heading_preset": "h5",
-            "link_preset": "paragraph",
             "menu_spacing": 12,
             "show_as_accordion": true,
             "accordion_icon": "plus",
-            "accordion_dividers": true
-          }
+            "accordion_dividers": true,
+            "background_color": "",
+            "text_color": "",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -257,12 +390,14 @@
         "footer_about"
       ],
       "custom_css": [
-        ".section-background{border-block-start:1px solid #fefaf836}@media(min-width:990px){.footer-content{grid-template-columns:1.45fr 1fr 1fr 1fr}}@media(max-width:749px){.footer-content{gap:16px;padding-block:32px}.footer-content .menu summary{min-height:44px}}"
+        ".section-background {border-block-start: 1px solid #fefaf836;}",
+        "@media (min-width: 990px) {.footer-content {grid-template-columns: 1.45fr 1fr 1fr 1fr; }}",
+        "@media (max-width: 749px) {.footer-content {gap: 16px; padding-block: 32px; } .footer-content .menu summary {min-height: 44px; }}"
       ],
       "settings": {
         "section_width": "page-width",
         "gap": 34,
-        "background_color": "#10352E",
+        "background_color": "#10352e",
         "padding-block-start": 60,
         "padding-block-end": 46
       }
@@ -274,26 +409,43 @@
           "type": "payment-icons",
           "settings": {
             "horizontal_alignment": "flex-start",
-            "gap": 6
-          }
+            "gap": 6,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "footer_copyright": {
           "type": "footer-copyright",
           "settings": {
             "show_powered_by": false,
-            "font_size": "0.875rem"
-          }
+            "text_color": "",
+            "font_size": "0.875rem",
+            "case": "none"
+          },
+          "blocks": {}
         },
         "footer_policies": {
           "type": "menu",
           "settings": {
             "menu": "smashings-footer-policies",
             "heading": "Policies",
+            "menu_spacing": 0,
+            "show_as_accordion": false,
+            "accordion_icon": "caret",
+            "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h6",
             "link_preset": "paragraph",
-            "menu_spacing": 0,
-            "show_as_accordion": false
-          }
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -302,16 +454,39 @@
         "footer_policies"
       ],
       "custom_css": [
-        ".section-background{border-block-start:1px solid #fefaf836}.section-content-wrapper:has(>.footer-utilities__group-copyright){flex-wrap:wrap}.payment-icons,.section-content-wrapper>.menu{width:auto}.payment-icons svg{width:27px;height:auto}.section-content-wrapper>.menu summary{display:none}.section-content-wrapper>.menu ul{display:flex;flex-wrap:wrap;gap:8px 16px}@media(min-width:750px){.footer-utilities__group-copyright{margin-inline-start:auto}}"
+        ".section-background {border-block-start: 1px solid #fefaf836;}",
+        ".section-content-wrapper:has(> .footer-utilities__group-copyright) {flex-wrap: wrap;}",
+        ".payment-icons,.section-content-wrapper > .menu {width: auto;}",
+        ".payment-icons svg {width: 27px; height: auto;}",
+        ".section-content-wrapper > .menu summary {display: none;}",
+        ".section-content-wrapper > .menu ul {display: flex; flex-wrap: wrap; gap: 8px 16px;}",
+        "@media (min-width: 750px) {.footer-utilities__group-copyright {margin-inline-start: auto; }}"
       ],
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
         "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
         "gap": 14,
         "section_width": "page-width",
-        "background_color": "#10352E",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#10352e",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 16,
         "padding-block-end": 16
       }
