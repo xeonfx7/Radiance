@@ -11,6 +11,10 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "rad_email_popup": {
+      "type": "rad_email_popup",
+      "settings": { "enabled": false }
+    },
     "newsletter": {
       "type": "section",
       "blocks": {
@@ -314,6 +318,7 @@
     }
   },
   "order": [
+    "rad_email_popup",
     "newsletter",
     "footer",
     "footer_legal"

@@ -1,0 +1,183 @@
+{%- liquid
+  assign popup_form_id = 'rad-email-popup-form-' | append: section.id
+  assign popup_heading_id = 'rad-email-popup-heading-' | append: section.id
+  assign page_allowed = false
+  if section.settings.page_scope == 'all' or section.settings.page_scope == request.page_type
+    assign page_allowed = true
+  endif
+-%}
+
+{%- if page_allowed or request.design_mode -%}
+  <script src="{{ 'dialog.js' | asset_url }}" type="module"></script>
+  {% render 'dialog-styles' %}
+
+  <dialog-component
+    id="rad-email-popup-{{ section.id }}"
+    class="rad-email-popup"
+    data-enabled="{{ section.settings.enabled }}"
+    data-design-mode="{{ request.design_mode }}"
+    data-page-allowed="{{ page_allowed }}"
+    data-device="{{ section.settings.devices }}"
+    data-delay="{{ section.settings.delay_seconds }}"
+    data-dismiss-days="{{ section.settings.dismiss_days }}"
+    {{ section.shopify_attributes }}
+  >
+    <dialog
+      ref="dialog"
+      class="dialog-modal rad-email-popup__dialog rad-email-popup__dialog--{{ section.settings.layout }}"
+      aria-labelledby="{{ popup_heading_id }}"
+      scroll-lock
+      style="--rad-popup-bg: {{ section.settings.background_color }}; --rad-popup-text: {{ section.settings.text_color }}; --rad-popup-button: {{ section.settings.button_color }}; --rad-popup-button-text: {{ section.settings.button_text_color }};{% if section.settings.background_image != blank %} --rad-popup-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');{% endif %}"
+    >
+      <button type="button" class="rad-email-popup__close" on:click="/closeDialog" aria-label="{{ 'accessibility.close_dialog' | t }}">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+      <div class="rad-email-popup__content">
+        {% if section.settings.logo != blank %}
+          {{ section.settings.logo | image_url: width: 400 | image_tag: class: 'rad-email-popup__logo', loading: 'lazy', alt: shop.name }}
+        {% endif %}
+        <h2 id="{{ popup_heading_id }}">{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.message != blank %}<div class="rad-email-popup__message">{{ section.settings.message }}</div>{% endif %}
+        {% form 'customer', id: popup_form_id, class: 'rad-email-popup__form' %}
+          {% if form.posted_successfully? %}
+            <div data-rad-popup-result="success" class="rad-email-popup__result" role="status" tabindex="-1">{{ section.settings.success_message | escape }}</div>
+          {% else %}
+            {% if form.errors %}
+              <div data-rad-popup-result="error" class="rad-email-popup__result" role="alert" tabindex="-1">{{ form.errors | default_errors }}</div>
+            {% endif %}
+            <input type="hidden" name="contact[tags]" value="newsletter{% if section.settings.customer_tag != blank %},{{ section.settings.customer_tag | escape }}{% endif %}">
+            <label class="visually-hidden" for="rad-email-popup-email-{{ section.id }}">Email address</label>
+            <input id="rad-email-popup-email-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" required placeholder="{{ section.settings.email_placeholder | escape }}" {% if form.errors %}aria-invalid="true"{% endif %}>
+            <button type="submit">{{ section.settings.button_label | escape }}</button>
+            {% if section.settings.consent_text != blank %}<div class="rad-email-popup__consent">{{ section.settings.consent_text }}</div>{% endif %}
+          {% endif %}
+        {% endform %}
+        <button type="button" class="rad-email-popup__dismiss" on:click="/closeDialog">{{ section.settings.dismiss_label | escape }}</button>
+      </div>
+    </dialog>
+  </dialog-component>
+
+  <script>
+    (() => {
+      const popup = document.getElementById({{ 'rad-email-popup-' | append: section.id | json }});
+      if (!popup) return;
+      const dialog = popup.querySelector('dialog');
+      const storageKey = 'rad-email-popup:v1';
+      let memory = {};
+      let pending = false;
+      let submitted = false;
+      const read = () => {
+        try { return JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; }
+        catch { return memory; }
+      };
+      const save = (value) => {
+        memory = value;
+        try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch { /* Storage may be unavailable. */ }
+      };
+      const show = () => {
+        if (dialog.open || document.hidden || document.querySelector('dialog[open]')) return;
+        if (typeof popup.showDialog !== 'function') {
+          customElements.whenDefined('dialog-component').then(show);
+          return;
+        }
+        pending = false;
+        popup.showDialog();
+      };
+      const maybeShow = () => { if (pending) show(); };
+      const result = popup.querySelector('[data-rad-popup-result]');
+      const isOwnResponse = window.location.hash === '#' + {{ popup_form_id | json }};
+      if (result && isOwnResponse) {
+        submitted = result.dataset.radPopupResult === 'success';
+        if (submitted) save({ subscribed: true });
+        pending = true;
+        show();
+      } else if (popup.dataset.enabled === 'true' && popup.dataset.pageAllowed === 'true' && popup.dataset.designMode !== 'true') {
+        const state = read();
+        const device = popup.dataset.device;
+        const matchesDevice = device === 'all' || (device === 'mobile' ? matchMedia('(max-width: 749px)').matches : matchMedia('(min-width: 750px)').matches);
+        if (matchesDevice && !state.subscribed && !(Number(state.dismissedUntil) > Date.now())) {
+          window.setTimeout(() => { pending = true; maybeShow(); }, Number(popup.dataset.delay) * 1000);
+        }
+      }
+      popup.addEventListener('dialog:close', () => {
+        if (!submitted && popup.dataset.designMode !== 'true') save({ dismissedUntil: Date.now() + Number(popup.dataset.dismissDays) * 86400000 });
+      });
+      document.addEventListener('visibilitychange', maybeShow);
+      document.addEventListener('close', (event) => { if (event.target !== dialog) maybeShow(); }, true);
+      if (popup.dataset.designMode === 'true') {
+        document.addEventListener('shopify:section:select', (event) => { if (event.detail.sectionId === {{ section.id | json }}) { pending = true; show(); } });
+        document.addEventListener('shopify:section:deselect', (event) => { if (event.detail.sectionId === {{ section.id | json }} && dialog.open) popup.closeDialog(); });
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .rad-email-popup__dialog.dialog-modal {
+    box-sizing: border-box;
+    width: min(560px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    height: fit-content;
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 12px;
+    background: var(--rad-popup-bg) var(--rad-popup-image, none) center / cover no-repeat;
+    color: var(--rad-popup-text);
+    font-family: var(--font-body--family);
+  }
+  .rad-email-popup__dialog--full.dialog-modal { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .rad-email-popup__dialog--centered[open] { animation: none; }
+  .rad-email-popup__dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+  .rad-email-popup__close { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--rad-popup-button); color: var(--rad-popup-button-text); cursor: pointer; }
+  .rad-email-popup__close svg { width: 16px; height: 16px; }
+  .rad-email-popup__content { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 600px; margin: auto; padding: 72px 32px 40px; text-align: center; }
+  .rad-email-popup__dialog--full .rad-email-popup__content { min-height: 100dvh; }
+  .rad-email-popup__logo { display: block; max-width: 160px; max-height: 100px; width: auto; height: auto; margin-bottom: 24px; object-fit: contain; }
+  .rad-email-popup__content h2 { margin: 0 0 16px; color: inherit; font-family: var(--font-heading--family); font-size: clamp(32px, 5vw, 56px); line-height: 1.05; }
+  .rad-email-popup__message { margin-bottom: 20px; font-size: 16px; line-height: 1.5; }
+  .rad-email-popup__message p, .rad-email-popup__consent p { margin: 0; }
+  .rad-email-popup__form { display: grid; gap: 12px; width: 100%; max-width: 400px; }
+  .rad-email-popup__form input[type='email'] { box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid #777; border-radius: 6px; background: #fff; color: #17241e; font: inherit; }
+  .rad-email-popup__form button[type='submit'] { min-height: 48px; padding: 12px 16px; border: 0; border-radius: 6px; background: var(--rad-popup-button); color: var(--rad-popup-button-text); font: inherit; font-weight: 700; cursor: pointer; }
+  .rad-email-popup__consent { font-size: 12px; line-height: 1.5; }
+  .rad-email-popup__result { font-size: 16px; line-height: 1.5; }
+  .rad-email-popup__dismiss { margin-top: 20px; padding: 8px; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+  @media screen and (max-width: 749px) {
+    .rad-email-popup__dialog.dialog-modal { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+    .rad-email-popup__dialog--full.dialog-modal { width: 100vw; height: 100dvh; max-height: 100dvh; }
+    .rad-email-popup__content { padding: 72px 24px 32px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RAD email popup",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable popup", "default": false },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "centered", "label": "Centered" }, { "value": "full", "label": "Full screen" }], "default": "centered" },
+    { "type": "range", "id": "delay_seconds", "label": "Delay before showing", "min": 0, "max": 60, "step": 5, "unit": "s", "default": 10 },
+    { "type": "range", "id": "dismiss_days", "label": "Show again after dismissal", "min": 1, "max": 30, "step": 1, "unit": "d", "default": 7 },
+    { "type": "select", "id": "devices", "label": "Devices", "options": [{ "value": "all", "label": "All devices" }, { "value": "desktop", "label": "Desktop" }, { "value": "mobile", "label": "Mobile" }], "default": "all" },
+    { "type": "select", "id": "page_scope", "label": "Show on", "options": [{ "value": "all", "label": "All storefront pages" }, { "value": "index", "label": "Home page" }, { "value": "product", "label": "Product pages" }, { "value": "collection", "label": "Collection pages" }], "default": "all" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join our community" },
+    { "type": "richtext", "id": "message", "label": "Message", "default": "<p>Sign up for updates, new arrivals, and special offers.</p>" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Sign me up" },
+    { "type": "richtext", "id": "consent_text", "label": "Marketing consent text", "default": "<p>By signing up, you agree to receive marketing emails. You can unsubscribe at any time.</p>" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks for signing up! Please check your email for any confirmation." },
+    { "type": "text", "id": "customer_tag", "label": "Customer tag (optional)", "default": "rad-email-popup" },
+    { "type": "text", "id": "dismiss_label", "label": "Dismiss text", "default": "No thanks" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#15362d" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "button_color", "label": "Button color", "default": "#ffffff" },
+    { "type": "color", "id": "button_text_color", "label": "Button text color", "default": "#15362d" }
+  ],
+  "presets": [{ "name": "RAD email popup" }]
+}
+{% endschema %}

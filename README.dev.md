@@ -183,6 +183,10 @@ They are connected by two small render calls in `snippets/cart-drawer.liquid`; o
 
 Adjust its enable switch and badge colors in the theme editor under **Header → RAD cart alert**. Keep the `rad_cart_alert` entry in `sections/header-group.json` when resolving header group setting changes.
 
+## Email signup popup
+
+`sections/rad_email_popup.liquid` is included in the footer group and is disabled by default. Configure **Footer → RAD email popup** in the theme editor; selecting the section previews it even while disabled. The section supports centered and full-screen layouts, a delay, device/page targeting, and a dismissal cooldown. It uses Shopify's customer signup form with the `newsletter` tag and an optional configurable tag; configure welcome emails separately and test the store's double opt-in behavior. Successful submissions suppress the popup in the same browser, while dismissals use the configured cooldown; local browser storage does not identify subscribers across devices. Keep the `rad_email_popup` entry in `sections/footer-group.json` during Horizon updates.
+
 ## Contact page
 
 `templates/page.rad_contact.json` uses `sections/rad_contact.liquid` for the reference-inspired contact layout while leaving the default contact template intact. The section renders the assigned page's title and content and submits through Shopify's contact form. Preview with `http://127.0.0.1:9292/pages/contact-us?view=rad_contact`; assign the template after review.
