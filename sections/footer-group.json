@@ -16,7 +16,7 @@
       "settings": {
         "enabled": true,
         "layout": "centered",
-        "delay_seconds": 10,
+        "delay_seconds": 5,
         "dismiss_days": 7,
         "devices": "all",
         "page_scope": "all",
@@ -25,7 +25,9 @@
         "email_placeholder": "Your email address",
         "button_label": "Sign me up",
         "consent_text": "<p>By signing up, you agree to receive marketing emails. You can unsubscribe at any time.</p>",
+        "success_heading": "Thank you!",
         "success_message": "Thanks for signing up! Please check your email for any confirmation.",
+        "success_button_label": "Continue shopping",
         "customer_tag": "rad-email-popup",
         "dismiss_label": "No thanks",
         "background_color": "#15362d",
