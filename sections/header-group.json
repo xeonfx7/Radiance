@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Free shipping on orders $99+",
+            "text": "Free shipping on orders $95+",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -89,6 +89,11 @@
           "blocks": {}
         }
       },
+      "custom_css": [
+        ".header-logo__image {position: relative; top: -8px;}",
+        "@media (max-width: 749px) {.header-logo__image {top: -6px; }}",
+        "@media (max-width: 749px) {.header__drawer {--header-drawer-min-height: 54px; }}"
+      ],
       "settings": {
         "logo_position": "center",
         "menu_position": "left",
@@ -132,12 +137,7 @@
         "enable_transparent_header_collection": false,
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
-      },
-      "custom_css": [
-        ".header-logo__image { position: relative; top: -8px; }",
-        "@media (max-width: 749px) { .header-logo__image { top: -6px; } }",
-        "@media (max-width: 749px) { .header__drawer { --header-drawer-min-height: 54px; } }"
-      ]
+      }
     },
     "rad_cart_alert": {
       "type": "rad_cart_alert",
