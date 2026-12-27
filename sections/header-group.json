@@ -12,12 +12,13 @@
   "name": "t:names.header",
   "sections": {
     "header_announcements_9jGBFp": {
-      "type": "header-announcements",
+      "type": "rad_header_announcements",
       "blocks": {
         "announcement_BxgCk9": {
-          "type": "_announcement",
+          "type": "rad_announcement",
           "settings": {
-            "text": "Free shipping on orders $99+",
+            "text": "Free U.S. shipping on orders",
+            "show_free_shipping": true,
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",

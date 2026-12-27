@@ -331,14 +331,13 @@
               "type": "rad_ccshirt_after_cart",
               "settings": {
                 "guarantee_text": "Less than 1% of customers use our money back guarantee.",
-                "shipping_text": "Free shipping $85+",
                 "secure_text": "Secure checkout",
                 "about_heading": "About This Tee",
                 "about_text": "<p>A soft spot for the slow lane. This Comfort Colors 1717 tee brings an easy, lived-in feel to slow hikes, snack stops, and days with no agenda.</p><ul><li>100% ring-spun cotton.</li><li>Heavier fabric, garment-dyed for soft color and a lived-in feel.</li><li>Relaxed unisex fit with room to take it easy.</li></ul>",
                 "care_heading": "Keep It Looking Good",
                 "care_items": "Machine wash cold, inside out.\nTumble dry low or hang dry.\nSkip the bleach and keep the iron off the print.",
                 "shipping_heading": "Shipping & Returns",
-                "shipping_body": "<p>Orders ship within 3-5 days. Allow another 3-5 days after dispatch for delivery. Orders over $85 qualify for free shipping.</p>",
+                "shipping_body": "<p>Orders ship within 3-5 days. Allow another 3-5 days after dispatch for delivery.</p>",
                 "shipping_policy_link": "/policies/shipping-policy",
                 "refund_policy_link": "/policies/refund-policy"
               },

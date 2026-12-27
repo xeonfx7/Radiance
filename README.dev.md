@@ -177,6 +177,8 @@ The drawer includes two Radiance-only snippets:
 
 They are connected by two small render calls in `snippets/cart-drawer.liquid`; option labels use a small drawer-only branch in `snippets/cart-products.liquid`. Keep those integration points when resolving future Horizon cart updates.
 
+The same Cart threshold controls the `rad_announcement` shipping slide and the shipping badge and accordion in `rad_ccshirt_after_cart`. The custom `rad_header_announcements` section keeps Horizon's announcement layout while allowing the shipping slide to disappear at a zero threshold. Other RAD announcement slides retain editable text and styling.
+
 ## Header cart alert
 
 `sections/rad_cart_alert.liquid` is a Header group section. It recolors the existing Horizon cart-count bubble and runs an expanding alert ring while the cart contains items. It uses Horizon's existing cart-bubble visibility state; it does not alter Horizon header or cart JavaScript.

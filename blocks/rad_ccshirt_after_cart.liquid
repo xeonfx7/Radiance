@@ -1,6 +1,6 @@
 {% liquid
   assign guarantee_text = block.settings.guarantee_text | default: 'Less than 1% of customers use our money back guarantee.'
-  assign shipping_text = block.settings.shipping_text | default: 'Free shipping $85+'
+  assign free_shipping_threshold = settings.rad_free_shipping_threshold | times: 100
   assign secure_text = block.settings.secure_text | default: 'Secure checkout'
   assign care_items = block.settings.care_items | newline_to_br | split: '<br />'
 %}
@@ -27,6 +27,7 @@
   </div>
 
   <div class="rad_ccshirt_after_cart__meta">
+    {% if free_shipping_threshold > 0 %}
     <div class="rad_ccshirt_after_cart__meta_item">
       <span
         class="rad_ccshirt_after_cart__icon"
@@ -41,8 +42,9 @@
           <path d="M7.25 18.25a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="currentColor" stroke-width="1.5"/>
         </svg>
       </span>
-      <span>{{ shipping_text }}</span>
+      <span>Free shipping {{ free_shipping_threshold | money }}+</span>
     </div>
+    {% endif %}
 
     <div class="rad_ccshirt_after_cart__meta_item">
       <span
@@ -129,6 +131,9 @@
       </summary>
       <div class="rad_ccshirt_after_cart__content">
         {{ block.settings.shipping_body }}
+        {% if free_shipping_threshold > 0 %}
+          <p>Orders of {{ free_shipping_threshold | money }} or more qualify for free U.S. shipping.</p>
+        {% endif %}
         <p class="rad_ccshirt_after_cart__policy_links">
           <a href="{{ block.settings.shipping_policy_link | default: '/policies/shipping-policy' }}">Shipping policy</a>
           <span aria-hidden="true"> · </span>
@@ -332,12 +337,6 @@
     },
     {
       "type": "text",
-      "id": "shipping_text",
-      "label": "Shipping text",
-      "default": "Free shipping $85+"
-    },
-    {
-      "type": "text",
       "id": "secure_text",
       "label": "Secure text",
       "default": "Secure checkout"
@@ -388,7 +387,7 @@
       "type": "richtext",
       "id": "shipping_body",
       "label": "Text",
-      "default": "<p>Orders ship within 3-5 days. Allow another 3-5 days after dispatch for delivery. Orders over $85 qualify for free shipping.</p>"
+      "default": "<p>Orders ship within 3-5 days. Allow another 3-5 days after dispatch for delivery.</p>"
     },
     {
       "type": "url",
