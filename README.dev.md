@@ -172,10 +172,10 @@ If a shared Horizon file must be edited, keep the diff tiny and clearly comment 
 
 The drawer includes two Radiance-only snippets:
 
-- `snippets/rad_cart_drawer_enhancements.liquid` enlarges the drawer product image and exposes labeled option values such as `Color: Pepper`, without affecting the cart page.
+- `snippets/rad_cart_drawer_enhancements.liquid` styles the drawer, including product images, labeled option values and checkout area, without affecting the cart page. `snippets/rad_cart_drawer_totals.liquid` presents the current total and applicable savings; `snippets/rad_cart_drawer_footer.liquid` adds its cart-page link.
 - `snippets/rad_free_shipping_progress.liquid` shows progress toward the `rad_free_shipping_threshold` setting under Theme settings → Cart.
 
-They are connected by two small render calls in `snippets/cart-drawer.liquid`; option labels use a small drawer-only branch in `snippets/cart-products.liquid`. Keep those integration points when resolving future Horizon cart updates.
+They are connected by small render calls in `snippets/cart-drawer.liquid`, which also selects the existing “Your cart” translation for its heading; option labels use a small drawer-only branch in `snippets/cart-products.liquid`. Keep those integration points when resolving future Horizon cart updates.
 
 The same Cart threshold controls the `rad_announcement` shipping slide and the shipping badge and accordion in `rad_ccshirt_after_cart`. The custom `rad_header_announcements` section keeps Horizon's announcement layout while allowing the shipping slide to disappear at a zero threshold. Other RAD announcement slides retain editable text and styling.
 

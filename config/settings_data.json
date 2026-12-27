@@ -60,7 +60,6 @@
     "rad_free_shipping_threshold": 95,
     "cart_price_font": "subheading",
     "auto_open_cart_drawer": true,
-    "rad_free_shipping_threshold": 95,
     "show_cart_note": false,
     "show_add_discount_code": false,
     "show_installments": false,

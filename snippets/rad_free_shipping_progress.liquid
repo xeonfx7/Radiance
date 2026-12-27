@@ -20,22 +20,12 @@
 {% if cart.empty? == false and free_shipping_threshold > 0 %}
   <div class="rad-free-shipping-progress" role="status">
     <div class="rad-free-shipping-progress__message">
-      <svg
-        class="rad-free-shipping-progress__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path d="M3.5 6.5h11v9.25h-11V6.5Zm11 3.25h3.2l2.8 3.1v2.9h-5.95V9.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M7.25 18.25a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="currentColor" stroke-width="1.5"/>
-      </svg>
-      <p>
-        {% if free_shipping_remaining > 0 %}
-          Spend {{ free_shipping_remaining | money }} more to get free shipping!
-        {% else %}
-          You’ve unlocked free shipping!
-        {% endif %}
-      </p>
+      {% if free_shipping_remaining > 0 %}
+        <p><span class="rad-free-shipping-progress__icon" aria-hidden="true">🚚</span> <strong>You’re on your way to free shipping</strong></p>
+        <p>{{ free_shipping_remaining | money }} to go</p>
+      {% else %}
+        <p><strong>You’ve unlocked free shipping!</strong></p>
+      {% endif %}
     </div>
     <div
       class="rad-free-shipping-progress__bar"
@@ -53,40 +43,42 @@
 {% stylesheet %}
   .rad-free-shipping-progress {
     display: grid;
-    gap: var(--gap-sm);
-    padding: var(--padding-lg) var(--cart-drawer-padding);
-    border-block-end: var(--style-border-width) solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+    gap: 10px;
+    margin-inline: var(--cart-drawer-padding);
+    padding: 12px 14px;
+    background: #eff2ef;
+    color: #173b2d;
   }
 
   .rad-free-shipping-progress__message {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-sm);
+    display: grid;
+    gap: 2px;
+    text-align: center;
   }
 
   .rad-free-shipping-progress__message p {
     margin: 0;
-    font-size: var(--font-size--sm);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    line-height: 1.4;
   }
 
-  .rad-free-shipping-progress__icon {
-    width: 1.5rem;
-    height: 1.5rem;
-    flex: 0 0 auto;
+  .rad-free-shipping-progress__message strong {
+    font-size: 13px;
   }
 
   .rad-free-shipping-progress__bar {
-    height: 0.5rem;
+    height: 6px;
     overflow: hidden;
     border-radius: var(--style-border-radius-pills);
-    background: rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background: #d4ded7;
   }
 
   .rad-free-shipping-progress__bar span {
     display: block;
     width: var(--rad-free-shipping-progress);
     height: 100%;
-    background: var(--color-foreground);
+    background: #173b2d;
     transition: width var(--animation-speed) var(--animation-easing);
   }
 {% endstylesheet %}

@@ -1,0 +1,23 @@
+{%- doc -%}Drawer totals using the current cart and any real price reductions.{%- enddoc -%}
+{%- liquid
+  assign savings = cart.total_discount
+  for item in cart.items
+    if item.variant.compare_at_price > item.original_price
+      assign unit_savings = item.variant.compare_at_price | minus: item.original_price
+      assign line_savings = unit_savings | times: item.quantity
+      assign savings = savings | plus: line_savings
+    endif
+  endfor
+-%}
+<div class="rad-cart-drawer__totals" role="status">
+  <div class="rad-cart-drawer__totals-row">
+    <span>
+      {% if cart.total_price == cart.items_subtotal_price %}Order subtotal{% else %}Estimated total{% endif %}
+      ({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})
+    </span>
+    <strong class="rad-cart-drawer__total">{{ cart.total_price | money }}</strong>
+  </div>
+  {% if savings > 0 %}
+    <p class="rad-cart-drawer__savings">You’re saving {{ savings | money }}</p>
+  {% endif %}
+</div>

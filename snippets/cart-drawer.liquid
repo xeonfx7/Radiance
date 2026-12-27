@@ -96,7 +96,7 @@
                 </span>
               {% endif %}
             {% endcapture %}
-            {% assign cart_drawer_title = 'content.cart_title' | t %}
+            {% assign cart_drawer_title = 'content.your_cart' | t %}
             {% render 'theme-drawer-header',
               title: cart_drawer_title,
               drawer_id: 'cart-drawer',
@@ -120,7 +120,9 @@
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
+                  {% render 'rad_cart_drawer_totals' %}
                   {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                  {% render 'rad_cart_drawer_footer' %}
                 </div>
               </scroll-hint>
             {%- endif -%}
