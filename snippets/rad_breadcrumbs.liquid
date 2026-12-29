@@ -8,6 +8,29 @@
 
 {%- liquid
   assign breadcrumb_collection = collection
+  assign shop_collection_found = false
+
+  # Prefer the first matching collection in the Shop submenu's menu order.
+  for menu_link in linklists['main-menu'].links
+    assign menu_title = menu_link.title | strip | downcase
+    if menu_title == 'shop'
+      for shop_link in menu_link.links
+        if shop_link.type == 'collection_link'
+          for product_collection in product.collections
+            if product_collection.id == shop_link.object.id
+              assign breadcrumb_collection = product_collection
+              assign shop_collection_found = true
+              break
+            endif
+          endfor
+          if shop_collection_found
+            break
+          endif
+        endif
+      endfor
+      break
+    endif
+  endfor
 
   if breadcrumb_collection == blank and product.collections.size > 0
     assign breadcrumb_collection = product.collections | first
