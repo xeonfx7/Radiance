@@ -9,6 +9,13 @@
     font-display: swap;
   }
 {% endstyle %}
+{% if request.page_type == 'index' %}
+  {% style %}
+    .section-resource-list:has(.rad_featured_collection_style) quick-add-component {
+      display: none !important;
+    }
+  {% endstyle %}
+{% endif %}
 {% stylesheet %}
   .section-resource-list:has(.rad_featured_collection_style[data-hide-sale='true']) .product-badges__badge.color-custom-badge-sale {
     display: none;
